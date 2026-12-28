@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — Crew Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-card border-b border-light-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../crew-management/CrewManagement.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Crew Management" class="inline-flex items-center justify-center w-11 h-11 rounded-button bg-light-surface-subtle text-primary hover:bg-primary-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">CREW DETAILS</h1>
+      </div>
+      <div class="flex items-center gap-xs">
+        <button id="editCrewBtn" type="button" aria-label="Edit Crew Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-button bg-primary-tint text-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+        </button>
+        <button id="archiveCrewBtn" type="button" aria-label="Archive Crew" class="inline-flex items-center justify-center w-10 h-10 rounded-button bg-warning-container text-warning-text">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">archive</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg pb-24 flex flex-col gap-lg">
+
+      <!-- Crew Identity Block -->
+      <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <img src="images/image_1.png" alt="Raju Konda" class="w-16 h-16 rounded-full object-cover border-2 border-light-blue">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Raju Konda</h2>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">+91 98480 11223</span>
+          </div>
+        </div>
+        <a href="tel:9848011223" aria-label="Call Raju Konda" class="w-11 h-11 rounded-button bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+        </a>
+      </section>
+
+      <!-- Three Large Financial Summary Cards -->
+      <section aria-label="Crew Financial Summary" class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+        <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">TOTAL EARNED INCOME</span>
+          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹25,000</span>
+        </article>
+        <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-warning-text" data-design-text-token="label-sm">TOTAL ADVANCE</span>
+          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">₹8,000</span>
+        </article>
+        <article class="bg-success-container border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">REMAINING PAYABLE</span>
+          <span class="font-headline text-headline-lg text-on-success-container tabular-nums" data-design-text-token="headline-lg">₹17,000</span>
+        </article>
+      </section>
+
+      <!-- Financial History Tabs -->
+      <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-md">
+        <div role="tablist" aria-label="Crew financial history" class="grid grid-cols-2 p-xs rounded-button bg-light-surface-card border border-light-outline-variant gap-xs">
+          <button role="tab" id="tab-income" aria-selected="true" aria-controls="panel-income" tabindex="0" class="py-sm px-xs rounded-sm bg-primary text-on-primary font-label transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">INCOME HISTORY</span>
+          </button>
+          <button role="tab" id="tab-advance" aria-selected="false" aria-controls="panel-advance" tabindex="-1" class="py-sm px-xs rounded-sm text-light-on-surface-variant font-label transition-colors duration-state-change">
+            <span class="font-label text-label-md" data-design-text-token="label-md">ADVANCE HISTORY</span>
+          </button>
+        </div>
+
+        <!-- Income History Panel -->
+        <div role="tabpanel" id="panel-income" aria-labelledby="tab-income" tabindex="0" class="flex flex-col gap-sm">
+          <a href="../record-details/RecordDetails.html" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md hover:border-light-blue">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #001</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">12/12/2026</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="font-headline text-title-lg text-success-text tabular-nums" data-design-text-token="title-lg">₹4,500</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+          <a href="../record-details/RecordDetails.html" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md hover:border-light-blue">
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #002</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">08/12/2026</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="font-headline text-title-lg text-success-text tabular-nums" data-design-text-token="title-lg">₹5,200</span>
+              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Advance History Panel -->
+        <div role="tabpanel" id="panel-advance" aria-labelledby="tab-advance" tabindex="0" hidden class="flex flex-col gap-sm">
+          <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-headline text-title-md text-warning-text tabular-nums" data-design-text-token="title-md">₹5,000</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10/12/2026 • Boat diesel &amp; family advance</span>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <a href="../record-advance/RecordAdvanceForm.html" aria-label="Edit advance" class="w-9 h-9 rounded-button bg-light-surface-subtle text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </a>
+              <button type="button" aria-label="Delete advance" class="w-9 h-9 rounded-button bg-error-container text-error-text inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+          <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-headline text-title-md text-warning-text tabular-nums" data-design-text-token="title-md">₹3,000</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">01/12/2026 • Monthly ration advance</span>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <a href="../record-advance/RecordAdvanceForm.html" aria-label="Edit advance" class="w-9 h-9 rounded-button bg-light-surface-subtle text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </a>
+              <button type="button" aria-label="Delete advance" class="w-9 h-9 rounded-button bg-error-container text-error-text inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Edit Crew Modal -->
+    <dialog id="editCrewModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="flex items-center justify-between mb-lg">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Edit Crew Profile</h2>
+        <button type="button" data-close-modal="editCrewModal" aria-label="Close dialog" class="w-9 h-9 rounded-button bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-md mb-xl">
+        <div class="flex flex-col items-center gap-sm">
+          <img src="images/image_1.png" alt="Raju Konda" class="w-20 h-20 rounded-full object-cover border border-light-outline-variant">
+          <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-button bg-light-surface-subtle text-primary font-label">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Change Photo</span>
+          </button>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+          <input type="text" value="Raju Konda" class="w-full min-h-12 px-md rounded-input border border-light-outline-variant text-body-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile Number</span>
+          <input type="tel" inputmode="numeric" value="9848011223" class="w-full min-h-12 px-md rounded-input border border-light-outline-variant text-body-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </div>
+      <footer class="grid grid-cols-2 gap-md">
+        <button type="button" data-close-modal="editCrewModal" class="min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+        <button type="button" data-close-modal="editCrewModal" class="min-h-11 rounded-button bg-primary text-on-primary font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Archive Crew Confirmation Modal -->
+    <dialog id="archiveCrewModal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="mb-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Archive Crew Member?</h2>
+      </header>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-xl" data-design-text-token="body-md">Raju Konda has existing financial history and cannot be permanently deleted. Archiving hides them from active lists while preserving all historical financial records.</p>
+      <footer class="grid grid-cols-2 gap-md">
+        <button type="button" data-close-modal="archiveCrewModal" class="min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+        <a href="../crew-management/CrewManagement.html" class="min-h-11 rounded-button bg-warning text-on-warning font-label inline-flex items-center justify-center">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">ARCHIVE CREW</span>
+        </a>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabIncome = document.getElementById('tab-income');
+      var tabAdvance = document.getElementById('tab-advance');
+      var panelIncome = document.getElementById('panel-income');
+      var panelAdvance = document.getElementById('panel-advance');
+
+      function selectTab(activeTab, inactiveTab, activePanel, inactivePanel) {
+        activeTab.setAttribute('aria-selected', 'true');
+        activeTab.setAttribute('tabindex', '0');
+        activeTab.classList.add('bg-primary', 'text-on-primary');
+        activeTab.classList.remove('text-light-on-surface-variant');
+        inactiveTab.setAttribute('aria-selected', 'false');
+        inactiveTab.setAttribute('tabindex', '-1');
+        inactiveTab.classList.remove('bg-primary', 'text-on-primary');
+        inactiveTab.classList.add('text-light-on-surface-variant');
+        activePanel.hidden = false;
+        inactivePanel.hidden = true;
+      }
+
+      tabIncome.addEventListener('click', function () {
+        selectTab(tabIncome, tabAdvance, panelIncome, panelAdvance);
+      });
+      tabAdvance.addEventListener('click', function () {
+        selectTab(tabAdvance, tabIncome, panelAdvance, panelIncome);
+      });
+
+      document.getElementById('editCrewBtn').addEventListener('click', function () {
+        document.getElementById('editCrewModal').showModal();
+      });
+      document.getElementById('archiveCrewBtn').addEventListener('click', function () {
+        document.getElementById('archiveCrewModal').showModal();
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById(btn.getAttribute('data-close-modal')).close();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

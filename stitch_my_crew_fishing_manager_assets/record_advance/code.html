@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — Record Advance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-card border-b border-light-outline-variant px-lg py-md flex items-center gap-sm">
+      <a href="../crew-management/CrewManagement.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Crew Management" class="inline-flex items-center justify-center w-11 h-11 rounded-button bg-light-surface-subtle text-primary hover:bg-primary-tint transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">RECORD ADVANCE</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select crew member &amp; enter advance</p>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg pb-24 flex flex-col gap-lg">
+
+      <!-- Step 1: Select Crew Member -->
+      <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+        <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Select Crew Member</h2>
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" data-select-crew data-name="Raju Konda" data-income="₹25,000" data-advance="₹8,000" data-payable="₹17,000" data-img="../../images/avatar_raju.jpg" class="rounded-profile p-sm border-2 border-secondary bg-primary-tint flex items-center gap-sm text-left">
+            <img src="images/image_1.png" alt="Raju Konda" class="w-10 h-10 rounded-full object-cover shrink-0">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Raju Konda</span>
+          </button>
+          <button type="button" data-select-crew data-name="Murali Krishna" data-income="₹0" data-advance="₹0" data-payable="SETTLED" data-img="../../images/avatar_murali.jpg" class="rounded-profile p-sm border border-light-outline-variant bg-light-surface-card flex items-center gap-sm text-left">
+            <img src="images/image_2.png" alt="Murali Krishna" class="w-10 h-10 rounded-full object-cover shrink-0">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Murali Krishna</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Selected Crew Current Summary -->
+      <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center gap-md">
+          <img id="selectedCrewImg" src="images/image_1.png" alt="Selected Crew" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SELECTED CREW</span>
+            <h2 id="selectedCrewName" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Raju Konda</h2>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-sm">
+          <div class="rounded-DEFAULT bg-primary-tint p-sm">
+            <span class="block font-label text-label-sm text-secondary" data-design-text-token="label-sm">Earned</span>
+            <span id="selectedIncome" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹25,000</span>
+          </div>
+          <div class="rounded-DEFAULT bg-warning-container p-sm">
+            <span class="block font-label text-label-sm text-warning-text" data-design-text-token="label-sm">Advance</span>
+            <span id="selectedAdvance" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8,000</span>
+          </div>
+          <div class="rounded-DEFAULT bg-success-container p-sm">
+            <span class="block font-label text-label-sm text-success-text" data-design-text-token="label-sm">Payable</span>
+            <span id="selectedPayable" class="font-title text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹17,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Advance Input Form -->
+      <form id="advanceForm" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">ADVANCE AMOUNT (₹)</span>
+          <div class="relative flex items-center">
+            <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+            </span>
+            <input id="advanceAmountInput" type="text" inputmode="numeric" placeholder="0" class="w-full min-h-[48px] pl-11 pr-lg py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">DATE</span>
+          <div class="relative flex items-center">
+            <span class="absolute left-lg text-secondary pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+            </span>
+            <input type="text" value="26/12/2026" placeholder="DD/MM/YYYY" class="w-full min-h-[48px] pl-11 pr-lg py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">NOTES (Optional)</span>
+          <textarea rows="3" placeholder="e.g., Boat fuel or family advance" class="w-full p-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-md text-light-on-surface focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none"></textarea>
+        </label>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 mt-sm rounded-button bg-primary text-on-primary font-label hover:bg-secondary active:scale-[0.99] transition-[transform,background-color] duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE ADVANCE</span>
+        </button>
+      </form>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="advanceToast" hidden role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-lg py-md rounded-button bg-primary text-on-primary shadow-lg flex items-center gap-sm">
+      <span class="material-symbols-outlined text-[20px] text-light-blue" aria-hidden="true">check_circle</span>
+      <span class="font-label text-label-md" data-design-text-token="label-md">Advance recorded successfully.</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('[data-select-crew]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) {
+            b.classList.remove('border-2', 'border-secondary', 'bg-primary-tint');
+            b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-card');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-card');
+          btn.classList.add('border-2', 'border-secondary', 'bg-primary-tint');
+          document.getElementById('selectedCrewName').textContent = btn.getAttribute('data-name');
+          document.getElementById('selectedIncome').textContent = btn.getAttribute('data-income');
+          document.getElementById('selectedAdvance').textContent = btn.getAttribute('data-advance');
+          document.getElementById('selectedPayable').textContent = btn.getAttribute('data-payable');
+          document.getElementById('selectedCrewImg').src = btn.getAttribute('data-img');
+        });
+      });
+
+      document.getElementById('advanceForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var toast = document.getElementById('advanceToast');
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2400);
+      });
+    })();
+  </script>
+
+
+</body></html>

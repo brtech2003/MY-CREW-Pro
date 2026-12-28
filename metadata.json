@@ -1,0 +1,6 @@
+{
+  "name": "My Crew",
+  "description": "Offline fishing crew income, record, and advance management app by BR Fishing Tech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

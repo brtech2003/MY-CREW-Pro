@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — Record Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-card border-b border-light-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <a href="../records/RecordsList.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Records" class="inline-flex items-center justify-center w-11 h-11 rounded-button bg-light-surface-subtle text-primary hover:bg-primary-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">RECORD DETAILS</h1>
+          <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #001 • 12/12/2026</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-xs">
+        <a href="../new-record/NewRecordForm.html" aria-label="Edit Record" class="inline-flex items-center justify-center w-10 h-10 rounded-button bg-primary-tint text-secondary hover:bg-secondary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+        </a>
+        <button id="deleteRecordBtn" type="button" aria-label="Delete Record" class="inline-flex items-center justify-center w-10 h-10 rounded-button bg-error-container text-error-text hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg pb-24 flex flex-col gap-xl">
+
+      <!-- Highlight Card -->
+      <section class="rounded-card bg-primary text-on-primary p-xl shadow-md flex items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-primary-container" data-design-text-token="label-md">FULL AMOUNT</span>
+          <p class="font-display text-display-lg-mobile text-on-primary tabular-nums" data-design-text-token="display-lg-mobile">₹50,000</p>
+        </div>
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-button bg-on-primary/15 text-on-primary">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+      </section>
+
+      <!-- Financial Breakdown Rows -->
+      <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+        <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Financial Breakdown</h2>
+        <div class="divide-y divide-light-outline-variant">
+          <div class="py-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">OWNER AMOUNT</span>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹15,000</span>
+          </div>
+          <div class="py-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">EACH CREW AMOUNT</span>
+            <span class="font-title text-title-md text-secondary tabular-nums" data-design-text-token="title-md">₹4,500</span>
+          </div>
+          <div class="py-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">SAVUKARI LABHAM</span>
+            <span class="font-title text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹6,000</span>
+          </div>
+          <div class="py-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">REMAINING (MIGLI)</span>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹2,500</span>
+          </div>
+          <div class="py-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">EXPANSION (KHARCHU)</span>
+            <span class="font-title text-title-md text-warning-text tabular-nums" data-design-text-token="title-md">₹4,000</span>
+          </div>
+          <div class="pt-md flex items-center justify-between">
+            <span class="font-label text-label-md text-primary" data-design-text-token="label-md">OWNER + SAHUKARI LABHAM</span>
+            <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">₹21,000</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Attended Crew Members -->
+      <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">ATTENDED CREW MEMBERS</h2>
+          <span class="px-sm py-xs rounded-sm bg-primary-tint text-primary font-label text-label-sm" data-design-text-token="label-sm">4 Crew</span>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between p-sm rounded-profile bg-light-surface border border-light-outline-variant">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center">1</span>
+              <img src="images/image_1.png" alt="Raju Konda" class="w-10 h-10 rounded-full object-cover">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Raju Konda</span>
+            </div>
+            <span class="font-title text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹4,500</span>
+          </div>
+
+          <div class="flex items-center justify-between p-sm rounded-profile bg-light-surface border border-light-outline-variant">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center">2</span>
+              <img src="images/image_2.png" alt="Venkat Rao" class="w-10 h-10 rounded-full object-cover">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Venkat Rao</span>
+            </div>
+            <span class="font-title text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹4,500</span>
+          </div>
+
+          <div class="flex items-center justify-between p-sm rounded-profile bg-light-surface border border-light-outline-variant">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center">3</span>
+              <img src="images/image_3.png" alt="Suresh Babu" class="w-10 h-10 rounded-full object-cover">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Suresh Babu</span>
+            </div>
+            <span class="font-title text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹4,500</span>
+          </div>
+
+          <div class="flex items-center justify-between p-sm rounded-profile bg-light-surface border border-light-outline-variant">
+            <div class="flex items-center gap-sm">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center">4</span>
+              <img src="images/image_4.png" alt="Murali Krishna" class="w-10 h-10 rounded-full object-cover">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Murali Krishna</span>
+            </div>
+            <span class="font-title text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹4,500</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <dialog id="deleteModal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="mb-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Delete Record #001?</h2>
+      </header>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-xl" data-design-text-token="body-md">This will permanently remove RECORD #001 and recalculate crew income totals.</p>
+      <footer class="grid grid-cols-2 gap-md">
+        <button id="cancelDeleteBtn" type="button" class="min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+        <a href="../records/RecordsList.html" class="min-h-11 rounded-button bg-error text-on-error font-label inline-flex items-center justify-center">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">DELETE</span>
+        </a>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('deleteModal');
+      document.getElementById('deleteRecordBtn').addEventListener('click', function () {
+        modal.showModal();
+      });
+      document.getElementById('cancelDeleteBtn').addEventListener('click', function () {
+        modal.close();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">My Crew</string>
+    <string name="brand_app_title">MY CREW</string>
+    <string name="brand_app_developer_label">APP DEVELOPER</string>
+    <string name="brand_company_name">BR FISHING TECH</string>
+    <string name="brand_developer_name">RAITHI DHARMARAJU</string>
+    <string name="support_phone">9040721920</string>
+    <string name="support_email">dharmarajuraithi@zohomail.in</string>
+    <string name="support_message_en">Have any questions or need assistance? Please contact us using the phone number or email address provided below.</string>
+    <string name="support_message_te">మీకు ఏవైనా సందేహాలు ఉన్నా లేదా సహాయం కావాలన్నా, క్రింద ఇచ్చిన మొబైల్ నంబర్ లేదా ఈమెయిల్ ద్వారా మమ్మల్ని సంప్రదించండి.</string>
+
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_records">Records</string>
+    <string name="nav_crew">Crew</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="offline_ready">Offline Ready</string>
+
+    <string name="title_full_amount_total">FULL AMOUNT TOTAL</string>
+    <string name="title_owner_amount_total">OWNER AMOUNT TOTAL</string>
+    <string name="title_each_crew_amount_total">EACH CREW AMOUNT TOTAL</string>
+    <string name="title_savukari_labham_total">SAVUKARI LABHAM TOTAL</string>
+    <string name="title_remaining_migli_total">REMAINING (MIGLI) TOTAL</string>
+    <string name="title_expansion_kharchu_total">EXPANSION (KHARCHU) TOTAL</string>
+    <string name="title_total_crew">TOTAL CREW</string>
+    <string name="title_total_advance">TOTAL ADVANCE</string>
+    <string name="title_owner_sahukari_total">OWNER + SAHUKARI LABHAM TOTAL</string>
+
+    <string name="action_new_record">New Record</string>
+    <string name="action_add_crew">Add Crew</string>
+    <string name="action_record_advance">Record Advance</string>
+    <string name="action_save">Save</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_restore">Restore</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_save_as_draft">Save as Draft</string>
+    <string name="action_clear_all_data">Clear All Data</string>
+
+    <string name="cd_app_logo">My Crew application logo</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_date_picker">Pick date</string>
+    <string name="cd_voice_input">Voice number input</string>
+    <string name="cd_call_crew">Call crew member</string>
+    <string name="cd_edit_crew">Edit crew profile</string>
+    <string name="cd_delete_or_archive_crew">Delete or archive crew member</string>
+    <string name="cd_view_record_details">View record details</string>
+    <string name="cd_crew_photo">Crew member photo</string>
+    <string name="cd_pick_photo">Pick photo from gallery</string>
+    <string name="cd_take_photo">Capture photo with camera</string>
+    <string name="cd_support_call">Call customer support</string>
+    <string name="cd_support_email">Email customer support</string>
+</resources>

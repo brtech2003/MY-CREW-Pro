@@ -1,0 +1,1207 @@
+MY CREW — VERSION 1.1
+APP UPGRADE, BUG FIXES & FEATURE ENHANCEMENT
+MASTER DEVELOPMENT PRD PROMPT
+1. ROLE & PROJECT CONTEXT
+Act as a Senior Full-Stack Mobile Application Developer, Android Application Architect, UI/UX Engineer, Database Specialist, and Quality Assurance Engineer with 15+ years of professional experience.
+
+You are working on an existing application called MY CREW, developed by BR FISHING TECH.
+
+The application is designed for Indian fishermen and fishing boat owners to manage:
+
+Fishing income records.
+Crew attendance.
+Individual crew earnings.
+Advance payments.
+Crew payment settlements.
+Financial summaries.
+Offline data management.
+JSON data backup and restoration.
+The existing application has already been developed and its UI/UX design is approved.
+
+Your responsibility is to upgrade the existing application without disturbing its existing functionality.
+
+2. MOST IMPORTANT — EXISTING PROJECT PROTECTION
+I will upload the existing application ZIP file containing the complete source code and project assets.
+
+I may also provide an updated MY CREW application logo.
+
+Before making any changes:
+
+Extract and inspect the uploaded ZIP file.
+Understand the existing application architecture.
+Identify the current technology stack.
+Understand the existing database structure.
+Inspect all existing screens and navigation.
+Identify existing components, functions, and state management.
+Inspect the existing JSON Import and Export functionality.
+Identify the existing UI design system.
+Inspect the current application logo and assets.
+Understand how offline storage and data persistence work.
+Do not start rewriting the application from scratch.
+
+Do not replace the existing project with a new generic template.
+
+Do not remove any existing functionality.
+
+Do not unnecessarily modify existing database structures.
+
+Do not change existing Required and Optional field validations.
+
+Do not change existing financial calculation logic unless a specific bug is identified and a correction is necessary.
+
+GOLDEN RULE
+PRESERVE EVERYTHING THAT ALREADY WORKS. ONLY UPDATE THE SPECIFIC FEATURES MENTIONED IN THIS PRD.
+
+Treat this as a controlled software upgrade, not a complete application redesign.
+
+3. FEATURE 1 — MICROPHONE PERMISSION & VOICE INPUT FIX
+HIGH — REQUIRED
+
+The existing microphone functionality is not working reliably.
+
+This must be properly fixed and enhanced.
+
+3.1 Microphone Permission
+When the user first attempts to use the microphone:
+
+Check whether microphone permission is already granted.
+If not granted, request permission through the operating system.
+Display a simple and understandable permission explanation.
+If the user denies permission, provide an option to request it again.
+If permission is permanently denied, guide the user to the application settings.
+Never request microphone access unnecessarily when the feature is disabled.
+3.2 Voice-to-Numeric Input
+The primary purpose of this feature is to enter numeric values into financial input fields.
+
+The application must recognize spoken numbers in:
+
+Telugu.
+English.
+Examples:
+
+User speaks	Expected input
+One thousand	1000
+Five thousand	5000
+Twelve thousand	12000
+Twenty five thousand	25000
+వెయ్యి	1000
+ఐదు వేలు	5000
+పది వేలు	10000
+ఇరవై ఐదు వేలు	25000
+లక్ష	100000
+లక్ష యాభై వేలు	150000
+Support other commonly used Telugu and English number expressions as well.
+
+3.3 Voice Recognition Requirements
+The system must:
+
+Activate speech recognition when the microphone icon is clicked.
+Display a clear listening indicator.
+Recognize Telugu and English number expressions.
+Convert spoken number words into numeric digits.
+Insert only the numeric result into the selected input field.
+Remove unnecessary words and punctuation.
+Allow the user to manually correct the recognized number.
+Display an understandable error if speech recognition fails.
+Provide a retry option.
+Stop listening when the user cancels.
+Examples:
+
+User speaks: "ఇరవై ఐదు వేలు"
+
+Input field should display:
+
+25000
+
+User speaks: "Twenty Five Thousand"
+
+Input field should display:
+
+25000
+
+3.4 Important Technical Requirements
+Do not simply insert raw speech-to-text output into numeric fields.
+
+Implement a proper number normalization layer.
+
+Support:
+
+Telugu number words.
+English number words.
+Mixed Telugu-English number expressions where practical.
+Thousand, lakh, and other commonly used Indian number units.
+Numeric validation.
+Avoid inserting incorrect or partial amounts without user confirmation.
+
+If speech recognition requires an internet service on the selected platform, clearly handle offline limitations rather than falsely indicating that offline voice recognition is available.
+
+The rest of the application must continue functioning offline.
+
+4. FEATURE 2 — CAMERA PERMISSION FIX
+HIGH — REQUIRED
+
+The existing application must properly request camera permission when the user wants to capture a crew profile photo.
+
+4.1 Permission Behaviour
+When the user clicks the camera icon:
+
+Check camera permission.
+Request permission if not granted.
+Open the camera after permission is granted.
+Allow the user to capture a photograph.
+Allow preview before saving.
+Allow retaking the photograph.
+4.2 Permission Error Handling
+If permission is denied:
+
+Display a clear message.
+Provide a retry option.
+Provide a shortcut to application settings if permission is permanently denied.
+4.3 Gallery Support
+Keep the existing gallery/photo upload functionality.
+
+Users must be able to choose between:
+
+Capture Photo.
+Choose From Gallery.
+Do not remove existing photo selection functionality.
+
+Camera permission should only be requested when the user selects the camera option.
+
+5. FEATURE 3 — APPLICATION BEEP SOUND SYSTEM
+MEDIUM — REQUIRED
+
+Add a subtle, professional beep sound to application interactions.
+
+5.1 Click Sound
+Play a short, pleasant beep sound when the user interacts with important application controls.
+
+Examples:
+
+Button clicks.
+Bottom navigation selection.
+Saving records.
+Selecting crew members.
+Opening important actions.
+Selecting settings.
+Confirming an operation.
+5.2 Sound Design
+Use a short and pleasant digital interface sound.
+
+Requirements:
+
+Very short duration.
+Low-volume, comfortable sound.
+No irritating or repetitive sound.
+No long musical effects.
+No unnecessary sound during scrolling.
+No sound during automatic background updates.
+5.3 Sound Control
+Add a new setting:
+
+SETTING NAME: BEEP SOUND
+
+Control: ON / OFF
+
+Default: ON.
+
+When ON:
+
+Play the configured beep sound for supported interactions.
+When OFF:
+
+Completely disable application-generated beep sounds.
+The setting must persist after restarting the application.
+
+Important: Respect device silent-mode and accessibility preferences where technically supported.
+
+Do not add sound effects that interfere with microphone recording or speech recognition.
+
+6. FEATURE 4 — ANDROID BACK BUTTON FIX
+HIGH — REQUIRED
+
+The existing Android back button behaviour must be corrected.
+
+Implement proper navigation management.
+
+6.1 Internal Page Navigation
+When the user presses the Android back button:
+
+Navigate to the previous screen.
+If a nested details page is open, return to its parent page.
+If an editing page is open, return to the appropriate previous screen.
+If a modal or bottom sheet is open, close it first.
+If the keyboard is open, dismiss the keyboard first where appropriate.
+Never unexpectedly exit the application when the user is navigating between screens.
+
+6.2 Unsaved Changes Protection
+If the user is editing a record, crew profile, advance entry, or another form with unsaved changes, pressing back must show a confirmation dialog.
+
+Title:
+
+UNSAVED CHANGES
+
+Message:
+
+"You have unsaved changes. What would you like to do?"
+
+Buttons:
+
+SAVE
+DISCARD
+CANCEL
+For pages that support draft saving, preserve the existing SAVE AS DRAFT functionality.
+
+6.3 Application Exit Behaviour
+When the user is already on the main dashboard/root screen:
+
+First Back Press:
+
+Display a short message:
+
+"Press back again to exit."
+
+If the user presses Back again within approximately 2 seconds:
+
+Display an exit confirmation popup.
+
+Title:
+
+EXIT APPLICATION?
+
+Message:
+
+"Are you sure you want to exit MY CREW?"
+
+Buttons:
+
+EXIT
+CANCEL
+If EXIT is selected, close the application normally.
+
+If CANCEL is selected, remain on the dashboard.
+
+Reset the double-back timer after the specified interval.
+
+Important:
+
+Do not trigger the exit popup while another page, dialog, keyboard, or bottom sheet is active.
+
+7. FEATURE 5 — CREW INCOME PAYMENT SETTLEMENT
+VERY HIGH — IMPORTANT NEW FEATURE
+
+This is one of the most important upgrades.
+
+The existing Crew Management screen already displays:
+
+Total Income.
+Total Advance.
+Remaining Payable.
+Now introduce a proper payment settlement system.
+
+7.1 Settlement Button
+Inside the Crew Details page, locate the:
+
+REMAINING PAYABLE
+
+amount.
+
+Add a small SETTLE PAYMENT icon or button next to the payable amount.
+
+Use a suitable icon such as:
+
+Wallet.
+Circle Check.
+Hand Coins.
+Keep the existing UI design intact.
+
+The settlement button should be visible and easy to access.
+
+7.2 Settlement Screen / Bottom Sheet
+When the user clicks SETTLE PAYMENT, open a professional payment settlement interface.
+
+Display:
+
+CREW MEMBER NAME
+
+TOTAL EARNED INCOME
+
+TOTAL ADVANCE
+
+PREVIOUSLY PAID
+
+REMAINING PAYABLE
+
+The current payable amount must be clearly highlighted.
+
+7.3 Payment Splitting Functionality
+Allow the administrator to split one settlement into multiple payment methods.
+
+Available payment methods:
+
+UPI
+CASH
+BANK TRANSFER
+The user must be able to enter separate amounts for each payment method.
+
+Example:
+
+Crew Member: Ramesh
+
+Remaining Payable: ₹12,000
+
+Payment Breakdown:
+
+Payment Method	Amount
+UPI	₹6,000
+CASH	₹3,000
+BANK TRANSFER	₹3,000
+TOTAL PAID	₹12,000
+The application must automatically calculate the total paid amount.
+
+7.4 Payment Validation
+Implement the following validations:
+
+Payment amount must be greater than zero.
+Payment cannot exceed the current remaining payable amount.
+Total split payment must equal the intended settlement amount.
+Prevent duplicate submission.
+Do not allow negative payment values.
+Do not allow saving an empty settlement.
+If the user enters:
+
+UPI: ₹6,000
+
+CASH: ₹3,000
+
+BANK TRANSFER: ₹2,000
+
+Total: ₹11,000
+
+Remaining Payable: ₹12,000
+
+Display:
+
+₹1,000 STILL REMAINING
+
+Allow partial settlements.
+
+The administrator must be able to pay the crew member in multiple transactions until the balance becomes zero.
+
+7.5 Payment Notes
+Provide an optional text field:
+
+PAYMENT NOTES
+
+Placeholder:
+
+"Enter payment details or additional notes..."
+
+Examples:
+
+Paid after returning from fishing.
+UPI payment completed.
+Cash paid directly.
+Remaining amount will be paid later.
+This field must be optional.
+
+7.6 Settlement Date
+Provide a date field.
+
+Default value: Current date.
+
+Allow the administrator to select another date if necessary.
+
+7.7 Save Settlement
+Provide a primary button:
+
+CONFIRM PAYMENT
+
+After saving:
+
+Record the payment transaction.
+Update total paid.
+Update remaining payable.
+Refresh the Crew Management card.
+Refresh the Crew Details summary.
+Update payment history.
+Update relevant financial summaries if applicable.
+All changes must be saved locally.
+
+7.8 PAYMENT CALCULATION LOGIC
+Implement the following formula:
+
+TOTAL EARNED INCOME = Sum of all valid crew income allocations.
+
+TOTAL ADVANCE = Sum of all valid advance transactions.
+
+TOTAL PAID = Sum of all valid settlement transactions.
+
+REMAINING PAYABLE = TOTAL EARNED INCOME - TOTAL ADVANCE - TOTAL PAID.
+
+Example:
+
+Total Income: ₹25,000
+
+Total Advance: ₹5,000
+
+Total Paid: ₹10,000
+
+Remaining Payable:
+
+₹25,000 - ₹5,000 - ₹10,000 = ₹10,000.
+
+Important:
+
+Do not subtract settlements twice.
+
+Advances and final settlements must be stored as separate transaction types.
+
+If the calculation produces a negative balance, display the excess advance/credit separately rather than showing a negative amount payable.
+
+7.9 FULLY PAID STATUS
+When the remaining payable becomes zero:
+
+Display:
+
+PAID
+
+Use a small green badge with a checkmark icon.
+
+Example:
+
+FULLY PAID
+
+₹0 Remaining
+
+If a partial payment exists:
+
+Display:
+
+PARTIALLY PAID
+
+If there is no payment:
+
+Display:
+
+PENDING PAYMENT
+
+The status must update automatically according to the financial calculations.
+
+7.10 PAYMENT HISTORY
+Inside Crew Details, add a new history section or tab:
+
+PAYMENT HISTORY
+
+Each transaction must display:
+
+Payment date.
+UPI amount.
+Cash amount.
+Bank transfer amount.
+Total paid.
+Optional notes.
+Transaction status.
+Example:
+
+PAYMENT #001
+
+Date: 26/12/2026
+
+UPI: ₹6,000
+
+Cash: ₹3,000
+
+Bank: ₹3,000
+
+Total: ₹12,000
+
+Status: PAID
+
+Provide suitable icons for the payment methods.
+
+7.11 PAYMENT CORRECTION
+Provide the ability to inspect previous payment transactions.
+
+Allow authorized editing or deletion where appropriate.
+
+Before editing or deleting:
+
+Display a confirmation dialog.
+Recalculate all related balances.
+Update the payment status.
+Preserve transaction consistency.
+Never permanently lose the historical financial information without confirmation.
+
+8. FEATURE 6 — CREW PROFILE PHOTO EDITOR
+MEDIUM — REQUIRED
+
+The existing Crew Profile photo upload functionality must be enhanced.
+
+When a user selects or captures a crew profile photograph, provide a photo editing interface before saving.
+
+8.1 Photo Editor Features
+Allow users to:
+
+Crop the photograph.
+Zoom in.
+Zoom out.
+Move the photograph.
+Rotate left.
+Rotate right.
+Preview the final image.
+8.2 Face-Focused Cropping
+The primary objective is to allow the user to position the crew member's face correctly inside the profile photo.
+
+Use a circular preview guide.
+
+Allow the user to adjust the image until the face is properly positioned.
+
+Do not automatically crop the photograph in a way that cuts off the face.
+
+8.3 Photo Editor Layout
+Header:
+
+EDIT PROFILE PHOTO
+
+Center:
+
+Large photo editing area.
+
+Below:
+
+Rotate Left.
+Rotate Right.
+Zoom In.
+Zoom Out.
+Bottom buttons:
+
+CANCEL
+
+SAVE PHOTO
+
+After saving:
+
+Update the crew profile photo.
+Refresh the photo wherever that crew member appears.
+Preserve the updated image after restarting the application.
+Do not alter existing crew financial records during photo updates.
+
+Use an appropriate lightweight photo-editing library compatible with the existing project technology.
+
+9. FEATURE 7 — COMPLETE APPLICATION LANGUAGE SYSTEM
+VERY HIGH — REQUIRED
+
+This is an important accessibility upgrade.
+
+The existing application should support two complete interface languages:
+
+ENGLISH
+TELUGU
+The user must be able to switch the entire application language from Settings.
+
+9.1 Language Setting
+Inside Settings, add a new section:
+
+APP LANGUAGE
+
+Display a dropdown or language selector.
+
+Options:
+
+English
+
+తెలుగు
+
+Default language:
+
+English, unless the existing application already has a saved language preference.
+
+9.2 Complete Language Translation
+When the user selects Telugu, translate the entire application interface.
+
+This includes:
+
+Dashboard.
+Records.
+Crew Management.
+Settings.
+All buttons.
+All input labels.
+Input placeholders.
+Validation messages.
+Error messages.
+Success notifications.
+Confirmation dialogs.
+Navigation labels.
+Empty states.
+Payment settlement.
+Payment history.
+Advance entry.
+Profile editing.
+Delete confirmation.
+Data management.
+Customer support.
+Permission explanations.
+Back button messages.
+No major user-facing text should remain unintentionally in English when Telugu is selected.
+
+9.3 Example Translation Table
+English	Telugu
+Dashboard	డాష్‌బోర్డ్
+Records	రికార్డులు
+Crew Management	సిబ్బంది నిర్వహణ
+Settings	సెట్టింగ్స్
+Full Amount	మొత్తం ఆదాయం
+Owner Amount	యజమాని వాటా
+Each Crew Amount	ఒక్కొక్క సిబ్బంది వాటా
+Total Income	మొత్తం ఆదాయం
+Total Advance	మొత్తం అడ్వాన్స్
+Remaining Payable	ఇంకా చెల్లించాల్సిన మొత్తం
+Add Crew	సిబ్బందిని జోడించండి
+New Record	కొత్త రికార్డు
+Save	సేవ్ చేయండి
+Clear	క్లియర్ చేయండి
+Edit	ఎడిట్ చేయండి
+Delete	డిలీట్ చేయండి
+Search	వెతకండి
+Record Advance	అడ్వాన్స్ నమోదు చేయండి
+Settle Payment	చెల్లింపు చేయండి
+Payment History	చెల్లింపుల వివరాలు
+Paid	చెల్లించబడింది
+Pending	పెండింగ్‌లో ఉంది
+Cancel	రద్దు చేయండి
+Confirm	నిర్ధారించండి
+Exit Application	యాప్ నుండి బయటకు వెళ్లండి
+Customer Support	కస్టమర్ సపోర్ట్
+Translate every remaining interface label professionally and naturally.
+
+Use simple Telugu that ordinary fishermen can easily understand.
+
+9.4 Language Persistence
+If the user selects Telugu:
+
+Save the language preference.
+Keep Telugu after application restart.
+Apply Telugu throughout all screens.
+Do not reset language when importing or exporting data.
+If the user switches back to English, update all screens immediately.
+
+9.5 Technical Implementation
+Do not hardcode UI strings separately inside individual screens.
+
+Implement a centralized localization system.
+
+Use translation resource files or the localization architecture appropriate to the existing technology stack.
+
+Example structure:
+
+en.json
+te.json
+All UI components must retrieve their text through the localization system.
+
+Avoid missing translation keys.
+
+Use Telugu-compatible fonts with proper Unicode rendering.
+
+Ensure the text does not overflow buttons, cards, dialogs, or navigation items.
+
+10. FEATURE 8 — SETTINGS PAGE ENHANCEMENTS
+REQUIRED
+
+Do not redesign the complete Settings screen.
+
+Preserve its current design and add only the following settings.
+
+Existing Settings
+Preserve all current settings and their behaviour.
+
+New Setting 1 — BEEP SOUND
+Control:
+
+ON / OFF
+
+Default:
+
+ON
+
+Purpose:
+
+Enable or disable application click sounds.
+
+New Setting 2 — APP LANGUAGE
+Options:
+
+English
+తెలుగు
+Purpose:
+
+Change the entire application interface language.
+
+Settings Layout
+Organize the new options neatly.
+
+Suggested order:
+
+Display Preferences.
+Input Preferences.
+Sound Preferences.
+Language Preferences.
+Data Management.
+Customer Support.
+App Information.
+Do not remove or rename existing settings unless absolutely necessary for compatibility.
+
+All settings must persist after restarting the application.
+
+11. FEATURE 9 — JSON IMPORT & EXPORT ENHANCEMENT
+HIGH — EXISTING FEATURE MODIFICATION
+
+The existing JSON Import and Export feature is already working and must be preserved.
+
+I particularly like this functionality.
+
+Do not replace the current backup system.
+
+Do not change the existing data structure unnecessarily.
+
+Do not change the actual export format.
+
+11.1 Export Filename Enhancement
+When the user exports application data, automatically generate a filename containing:
+
+DAY NAME + DATE + APP NAME.
+
+Required format:
+
+MY_CREW_Friday_26-12-2026.json
+
+Example:
+
+MY_CREW_Saturday_27-12-2026.json
+
+The date format must be:
+
+DD-MM-YYYY
+
+The day name must correspond to the selected/current export date.
+
+Use the device's local date and time.
+
+Important:
+
+If the existing application uses a ZIP container or another existing export extension, preserve that existing format and only apply the requested filename pattern.
+
+Do not rename a JSON file to ZIP or change its internal contents.
+
+11.2 Export Behaviour
+When the user clicks EXPORT:
+
+Collect all existing exportable application data.
+Generate the backup using the existing export logic.
+Generate the new filename.
+Open the native save/share interface as supported by the platform.
+Allow the user to save or share the file.
+Display a success notification after the export is successfully completed.
+11.3 Import Behaviour
+Preserve the existing import functionality.
+
+Ensure:
+
+Valid backup files can be imported.
+Invalid JSON files are rejected with a clear error.
+Existing data is not silently overwritten.
+Duplicate import handling is safe.
+The imported data updates all relevant screens.
+Language and beep preferences are handled consistently with the existing settings model.
+If the backup contains payment settlement transactions, restore them correctly.
+
+Do not calculate payments twice after importing.
+
+11.4 Backup Compatibility
+Maintain compatibility with previously exported MY CREW JSON backups.
+
+If the database schema is extended for payment settlements or other new fields, introduce backward-compatible migration or import handling.
+
+Do not reject older valid backup files simply because they do not contain the newly added fields.
+
+12. DATABASE AND DATA INTEGRITY REQUIREMENTS
+CRITICAL
+
+The new settlement feature introduces additional financial transaction data.
+
+Implement it without damaging existing records.
+
+12.1 Database Changes
+First inspect the existing database.
+
+Add only the minimum necessary fields or tables.
+
+Recommended logical transaction structure:
+
+CREW PAYMENT TRANSACTIONS
+
+Transaction ID.
+Crew ID.
+Payment Date.
+UPI Amount.
+Cash Amount.
+Bank Transfer Amount.
+Total Paid.
+Optional Notes.
+Created At.
+Updated At.
+Use the existing project naming conventions where possible.
+
+12.2 Data Relationships
+Every settlement must belong to a valid crew member.
+
+Every crew payment transaction must remain associated with the correct crew profile.
+
+If a crew member has financial history, preserve historical records.
+
+Do not break existing record-to-crew relationships.
+
+12.3 Database Migration
+Before modifying the database:
+
+Create a safe backup.
+Inspect the current schema.
+Add backward-compatible migration.
+Preserve existing data.
+Validate migrated records.
+Do not delete or recreate the existing database as a shortcut.
+
+12.4 Offline Functionality
+The application must continue working fully offline.
+
+The following must work without internet:
+
+Create records.
+Edit records.
+Delete records.
+Add crew members.
+Edit crew profiles.
+Record advances.
+Record settlements.
+View payment history.
+View dashboard totals.
+Switch languages.
+Enable/disable beep sound.
+Import local backup files.
+Export local backup files.
+Camera, microphone, and voice recognition must handle platform and service limitations gracefully.
+
+13. UPDATED USER EXPERIENCE REQUIREMENTS
+All new features must match the existing approved MY CREW UI.
+
+UI Preservation
+I will upload the current project ZIP file and may upload a new application logo.
+
+Use those actual uploaded assets.
+
+Do not invent a new UI design.
+
+Do not change the existing:
+
+Colour palette.
+Typography.
+Card styles.
+Button styles.
+Spacing.
+Navigation structure.
+Dashboard layout.
+Records layout.
+Crew Management layout.
+Settings layout.
+Only add the necessary UI elements for the new features.
+
+New UI Elements
+Add only:
+
+Microphone permission and listening states.
+Camera permission states.
+Beep Sound switch.
+App Language selector.
+Settlement button.
+Payment splitting form.
+Payment history.
+Paid / Partially Paid / Pending badges.
+Profile photo editing screen.
+Updated back confirmation dialogs.
+Updated export filename.
+Make these additions visually consistent with the existing application.
+
+Application Logo
+If a new MY CREW logo is uploaded:
+
+Replace the old application logo with the new one.
+Update the splash screen.
+Update the app icon assets where appropriate.
+Update existing in-app logo references.
+Preserve the existing layout and proportions.
+Do not redesign the logo.
+
+Use the supplied image as the source asset.
+
+14. REGRESSION TESTING — DO NOT SKIP
+MANDATORY BEFORE RELEASE
+
+After implementing the upgrades, test the entire application.
+
+The purpose is to ensure that the new features do not break existing functionality.
+
+A. Existing Functionality Tests
+Verify:
+
+Application launches successfully.
+Splash screen works.
+Dashboard loads correctly.
+All financial totals calculate correctly.
+Records can be created.
+Records can be viewed.
+Records can be edited.
+Records can be deleted.
+Crew members can be added.
+Crew profiles can be edited.
+Crew selection works.
+Attendance serial numbers work.
+Income allocation works.
+Advance entries work.
+Crew income calculations work.
+Search functionality works.
+Existing settings work.
+Customer support phone link works.
+Customer support email link works.
+Existing JSON export works.
+Existing JSON import works.
+Offline functionality works.
+B. New Feature Tests
+Test the following:
+
+Microphone permission request.
+Telugu voice number recognition.
+English voice number recognition.
+Numeric conversion accuracy.
+Camera permission request.
+Photo capture.
+Gallery selection.
+Photo cropping.
+Photo rotation.
+Beep ON/OFF.
+Back navigation.
+Double-back exit confirmation.
+Unsaved changes protection.
+Crew settlement.
+UPI payment splitting.
+Cash payment splitting.
+Bank transfer splitting.
+Partial payments.
+Fully paid status.
+Payment history.
+Settlement editing.
+Settlement deletion.
+English language.
+Telugu language.
+Language persistence.
+Updated export filename.
+Old JSON backup import compatibility.
+New backup import compatibility.
+C. Financial Calculation Test
+Use this test scenario:
+
+Crew Member: Ramesh
+
+Total Income: ₹25,000
+
+Total Advance: ₹5,000
+
+UPI Payment: ₹6,000
+
+Cash Payment: ₹3,000
+
+Bank Payment: ₹1,000
+
+Total Paid: ₹10,000
+
+Expected Remaining Payable:
+
+₹25,000 - ₹5,000 - ₹10,000 = ₹10,000.
+
+Expected Status:
+
+PARTIALLY PAID.
+
+Now record another payment:
+
+UPI: ₹5,000
+
+Cash: ₹5,000
+
+Expected Remaining Payable:
+
+₹0.
+
+Expected Status:
+
+FULLY PAID.
+
+Verify that the same payment is never deducted twice.
+
+D. Data Persistence Test
+Create a record.
+Add crew members.
+Allocate income.
+Record an advance.
+Record a split payment.
+Close the application.
+Restart the application.
+Verify that all data is preserved.
+E. Backup and Restore Test
+Create sample records.
+Create crew profiles.
+Record advances.
+Record settlements.
+Export a backup.
+Verify the filename.
+Clear test data only in a safe test environment.
+Import the backup.
+Verify that all financial values and transactions are restored correctly.
+15. ERROR HANDLING AND PERFORMANCE
+Ensure:
+
+No application crashes.
+No blank screens.
+No broken navigation.
+No missing icons.
+No missing translations.
+No corrupted profile images.
+No duplicate payments caused by repeated clicks.
+No duplicate record creation caused by repeated submission.
+No incorrect financial totals.
+No broken database migrations.
+No unnecessary network dependencies.
+No excessive memory usage.
+Optimize image storage and processing.
+
+Avoid unnecessary re-rendering.
+
+Use proper validation and error handling.
+
+Do not claim that a feature works unless it has actually been tested.
+
+16. FINAL DEVELOPMENT WORKFLOW
+Follow this sequence.
+
+PHASE 1 — PROJECT INSPECTION
+
+Extract ZIP.
+Inspect source code.
+Understand architecture.
+Identify current bugs.
+Identify existing functionality.
+Create a backup of the original project.
+PHASE 2 — CONTROLLED IMPLEMENTATION
+
+Implement only the requested changes:
+
+Microphone fix.
+Camera permission fix.
+Beep sound.
+Back button fix.
+Crew income settlement.
+Profile photo editor.
+English/Telugu localization.
+Settings updates.
+Export filename enhancement.
+PHASE 3 — DATABASE AND MIGRATION
+
+Implement settlement transaction storage.
+Preserve all existing data.
+Maintain old backup compatibility.
+Verify offline persistence.
+PHASE 4 — UI INTEGRATION
+
+Use the existing approved UI.
+Integrate the new logo.
+Add only the required new components.
+Maintain consistent styling.
+PHASE 5 — TESTING
+
+Run all existing functionality tests.
+Run all new functionality tests.
+Perform regression testing.
+Fix errors before release.
+PHASE 6 — FINAL DELIVERY
+
+Provide:
+
+Updated complete source code.
+Updated project ZIP file.
+Android APK if the existing project supports APK generation.
+Updated application assets.
+Database migration information.
+Short summary of changes.
+Testing results.
+List of any known limitations.
+Do not deliver an incomplete project.
+
+Do not remove files that are required for the existing build.
+
+Do not leave buttons or features as non-functional placeholders.
+
+17. FINAL NON-NEGOTIABLE INSTRUCTIONS
+These rules must be followed throughout the project.
+
+Do not rebuild MY CREW from scratch.
+Do not change the existing approved UI unnecessarily.
+Do not remove any existing features.
+Do not change existing Required and Optional field definitions.
+Do not change existing financial calculations unnecessarily.
+Do not break existing crew income allocation.
+Do not break advance calculations.
+Do not break JSON Import and Export.
+Do not lose existing user data.
+Do not make the application dependent on internet connectivity.
+Do not change the original application branding except to use the newly supplied logo.
+Do not introduce unnecessary dependencies.
+Do not create duplicate financial transactions.
+Do not mark a crew member as fully paid when a balance remains.
+Do not claim successful testing without actually performing it.
+IF AN EXISTING FUNCTIONALITY IS ALREADY WORKING PERFECTLY, LEAVE ITS IMPLEMENTATION UNCHANGED UNLESS A NEW FEATURE REQUIRES A MINIMAL, NECESSARY INTEGRATION.
+
+If a requested change requires modifying an existing component, preserve all unrelated behaviour of that component.
+
+If any implementation decision could risk existing user data, stop and create a backup before proceeding.
+
+If a feature cannot be implemented reliably within the existing architecture, explain the limitation instead of silently replacing the existing implementation.
+
+PROJECT IDENTITY
+APPLICATION NAME: MY CREW
+
+VERSION: 1.1
+
+DEVELOPER: BR FISHING TECH
+
+DEVELOPER NAME: RAITHI DHARMARAJU
+
+CONTACT: 9040721920
+
+PROJECT TYPE: Existing Application Upgrade
+
+PRIMARY USERS: Indian Fishermen and Fishing Boat Owners
+
+PRIMARY REQUIREMENT: Complete Offline Functionality
+
+SUPPORTED LANGUAGES: English and Telugu
+
+PLATFORM: Existing Android-Compatible Application
+
+FINAL OBJECTIVE
+Deliver a stable, polished, production-ready MY CREW Version 1.1.
+
+The new version must include the requested enhancements while preserving the complete existing functionality, original approved UI, existing financial records, and offline capabilities.
+
+UPGRADE WHAT IS NECESSARY. FIX WHAT IS BROKEN. PRESERVE EVERYTHING ELSE.
+
+MY CREW — BR FISHING TECH

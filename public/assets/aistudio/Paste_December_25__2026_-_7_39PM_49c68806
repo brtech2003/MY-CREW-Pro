@@ -1,0 +1,1155 @@
+MASTER PRD & DEVELOPMENT PROMPT
+APP NAME: MY CREW
+Offline Fishing Crew Income, Record & Advance Management Application
+1. ROLE AND PROJECT OVERVIEW
+Act as a Senior Full-Stack Mobile App Developer, UI/UX Designer, Database Architect, and Software Engineer with extensive experience building reliable, offline-first mobile applications.
+
+I want to develop a professional mobile application named MY CREW, specifically designed for Indian fishermen, fishing boat owners, and fishing crew members.
+
+The primary purpose of this application is to simplify and speed up the process of calculating and distributing fishing income among crew members after every fishing trip.
+
+The Problem We Are Solving
+After returning from fishing trips, fishermen and boat owners spend considerable time calculating the total income, owner's share, individual crew members' shares, advances, expenses, and remaining payable amounts.
+
+Manual calculations and handwritten records can lead to mistakes, confusion, and unnecessary delays.
+
+MY CREW should solve this problem by providing a simple, fast, accurate, and user-friendly system to:
+
+Create and maintain fishing income records.
+Track individual crew members' earnings.
+Record advances taken by crew members.
+Automatically calculate each person's remaining payable amount.
+Maintain crew profiles and attendance for every fishing record.
+View complete financial summaries on the main dashboard.
+Access all historical records whenever required.
+The application must be extremely easy to operate, even for fishermen with limited technical knowledge.
+
+2. APP IDENTITY AND SPLASH SCREEN
+Application Details
+App Name: MY CREW
+App Developer: BR FISHING TECH
+Developer Name: RAITHI DHARMARAJU
+Splash Screen Requirements
+When the user opens the application:
+
+Display the MY CREW application icon.
+
+Show a professional splash screen for approximately 3 seconds.
+
+Display the following information:
+
+MY CREW
+
+APP DEVELOPER
+BR FISHING TECH
+
+RAITHI DHARMARAJU
+
+Use a premium, modern, marine-inspired design.
+
+After the splash screen, automatically navigate to the Main Dashboard.
+
+The splash screen should not unnecessarily delay application startup if the app takes longer to initialize.
+
+3. MAIN APPLICATION STRUCTURE
+The application must contain four primary screens with an easy-to-use bottom navigation bar.
+
+Main Navigation
+MAIN DASHBOARD
+RECORDS
+CREW MANAGEMENT
+SETTINGS & CUSTOMER SUPPORT
+Each navigation item must have a suitable icon and a clearly visible label.
+
+The application must be mobile-first, responsive, clean, modern, and optimized for Android smartphones and tablets.
+
+4. SCREEN 1 — MAIN DASHBOARD
+The Main Dashboard is the primary financial overview of the application.
+
+It must automatically calculate and display financial totals from all saved fishing records and advance transactions.
+
+4.1 Dashboard Financial Summary
+Display the following information:
+
+FULL AMOUNT TOTAL
+OWNER AMOUNT TOTAL
+EACH CREW AMOUNT TOTAL
+SAVUKARI LABHAM TOTAL
+REMAINING (MIGLI) TOTAL
+EXPANSION (KHARCHU) TOTAL
+TOTAL CREW
+TOTAL ADVANCE
+OWNER + SAHUKARI LABHAM TOTAL
+4.2 Dashboard UI Layout
+Full Amount Total — Main Highlight Card
+
+Display FULL AMOUNT TOTAL in a large, prominent card at the top.
+Make the amount visually larger than all other financial values.
+Use a clear financial icon.
+Display the amount in Indian Rupee format.
+Remaining Dashboard Cards
+
+Display all other financial totals in smaller, well-organized cards.
+
+Use a responsive grid layout. Cards should appear side by side when screen space permits and automatically adjust on smaller screens.
+
+Every card must have:
+
+A suitable icon.
+A clear title.
+The calculated numeric amount or count.
+The amount in words when the In Words feature is enabled.
+4.3 Amounts in Words
+When enabled in Settings, display each financial amount in words below its numeric value.
+
+Examples:
+
+₹25,000 — Twenty Five Thousand Rupees Only.
+₹1,50,000 — One Lakh Fifty Thousand Rupees Only.
+For Telugu:
+
+₹25,000 — ఇరవై ఐదు వేల రూపాయలు మాత్రమే.
+₹1,50,000 — ఒక లక్ష యాభై వేల రూపాయలు మాత్రమే.
+Use the Indian numbering system, including Thousand, Lakh, and Crore.
+
+The language must follow the user's selection in Settings.
+
+4.4 Owner + Sahukari Labham Calculation
+The formula must be:
+
+OWNER + SAHUKARI LABHAM TOTAL = OWNER AMOUNT TOTAL + SAVUKARI LABHAM TOTAL
+
+Display this card only when its corresponding setting is enabled.
+
+4.5 Dashboard Calculation Rules
+All totals must update automatically whenever the user creates, edits, or deletes a record or advance entry.
+
+Do not use manually entered dashboard totals.
+
+Calculate dashboard values from the saved database records to avoid inconsistencies.
+
+The default dashboard should show all-time totals across all saved records.
+
+5. SCREEN 2 — RECORDS MANAGEMENT
+This is one of the most important screens in MY CREW.
+
+The user must be able to CREATE, READ, EDIT, and DELETE fishing income records.
+
+Implement complete CRUD functionality.
+
+5.1 Records Screen Header
+At the top of the Records screen, display:
+
+TOTAL RECORDS
+TOTAL CREW MEMBERS
+Provide a clean and easily accessible NEW RECORD button.
+
+The user must be able to open previous records and inspect their complete information.
+
+5.2 Create New Record
+When the user clicks the NEW RECORD button, open a dedicated record entry form.
+
+The form must contain the following fields:
+
+Field 1 — DATE
+Type: Date.
+Status: OPTIONAL.
+Format: DD/MM/YYYY.
+Allow the user to manually enter the date.
+A date picker may also be provided for convenience.
+The user must be able to leave this field empty.
+Field 2 — FULL AMOUNT
+Status: REQUIRED.
+Input type: Numeric digits only.
+Display a numeric keyboard.
+Include a microphone input option.
+Field 3 — OWNER AMOUNT
+Status: REQUIRED.
+Input type: Numeric digits only.
+Display a numeric keyboard.
+Include a microphone input option.
+Field 4 — EACH CREW AMOUNT
+Status: REQUIRED.
+Input type: Numeric digits only.
+Display a numeric keyboard.
+Include a microphone input option.
+Field 5 — SAVUKARI LABHAM
+Status: REQUIRED.
+Input type: Numeric digits only.
+Display a numeric keyboard.
+Include a microphone input option.
+Field 6 — REMAINING (MIGLI)
+Status: OPTIONAL.
+Input type: Numeric digits only.
+Display a numeric keyboard.
+Include a microphone input option.
+Field 7 — EXPANSION (KHARCHU)
+Status: OPTIONAL.
+Input type: Numeric digits only.
+Display a numeric keyboard.
+Include a microphone input option.
+All amounts must be stored as numeric values and displayed in Indian Rupee format.
+
+Do not allow negative values or invalid numeric characters.
+
+5.3 Crew Attendance Selection
+Below the financial input fields, display all previously registered crew members.
+
+Each crew member must appear in a small, attractive profile card containing:
+
+Profile photo.
+Full name.
+Selection indicator.
+Automatically assigned serial number after selection.
+Selection Behaviour
+The user must select the crew members who attended that particular fishing trip.
+
+When the user taps a crew profile:
+
+Mark the profile as selected.
+Display a visible checkmark.
+Assign the next serial number automatically.
+Show the serial number clearly on the profile card.
+Example:
+
+Ramesh
+Suresh
+Krishna
+Ravi
+The serial number must follow the order in which crew members are selected.
+
+When a selected crew member is deselected, update the serial numbering automatically while preserving the relative order of the remaining selections.
+
+A crew member who did not attend must not receive income from that particular record.
+
+Add Crew Directly From the Records Screen
+If a required crew member is not already registered, allow the user to add that person without leaving the record creation screen.
+
+Display an ADD CREW button below or near the crew selection area.
+
+Clicking ADD CREW must open a small registration form.
+
+Required fields:
+
+1. PROFILE PHOTO — OPTIONAL
+
+Allow the user to capture a photo using the device camera.
+Allow the user to select an existing photo from the device gallery.
+The photo must be stored locally for offline use.
+2. FULL NAME — REQUIRED
+
+3. MOBILE NUMBER — OPTIONAL
+
+After saving the new crew member:
+
+Immediately add the person to the crew selection list.
+Allow the user to select the newly added person for the current record.
+Also make the same profile available in the CREW MANAGEMENT screen.
+Do not create duplicate crew profiles when adding the same person from different screens.
+Use a shared crew database for both screens.
+
+5.4 Microphone-Based Number Entry
+Provide a microphone icon beside all applicable numeric input fields.
+
+The user should be able to speak an amount in their supported regional language instead of typing it.
+
+Example:
+
+A user speaks a number in Telugu. The application should recognize the spoken number and convert it into numeric digits in the selected input field.
+
+Example:
+
+Spoken number: Twenty Five Thousand.
+
+Input result: 25000
+
+Requirements:
+
+Support Telugu and English number recognition.
+Support the device's available regional speech-recognition languages where possible.
+Convert recognized number words into digits.
+Allow the user to review and correct the recognized amount before saving.
+Do not overwrite existing values without a clear user action.
+Show a useful message when speech recognition fails.
+Important Offline Requirement: Never upload voice recordings to a cloud service. Use on-device speech recognition when supported by the device and installed language packs. If offline speech recognition is unavailable, keep manual numeric entry fully functional and explain that voice input requires an available offline language pack. Do not make the core application dependent on internet-based speech recognition.
+
+The microphone feature must be controlled by the MIC ON/OFF setting.
+
+5.5 Record Save and Clear Buttons
+At the bottom of the record form, provide two prominent buttons:
+
+SAVE
+When clicked:
+
+Validate all required fields.
+Save the record to the local database.
+Save the selected crew members and their serial numbers.
+Calculate the income allocation for every selected crew member.
+Update the crew members' total income.
+Update the dashboard totals.
+Show a clear success message.
+CLEAR
+When clicked:
+
+Clear all entered financial fields.
+Clear the selected date.
+Deselect every selected crew profile.
+Remove all assigned serial numbers.
+Reset the entire unsaved record form.
+Before clearing, show a confirmation message to prevent accidental data loss.
+
+5.6 Back Navigation and Draft Management
+If the user presses the back button while creating or editing a record with unsaved changes, show a confirmation popup with the following actions:
+
+SAVE — Save the current record.
+SAVE AS DRAFT — Keep the incomplete record as a draft without including it in financial totals.
+DISCARD — Discard the unsaved changes.
+CANCEL — Close the popup and return to the current form.
+Draft records must never contribute to dashboard totals or crew income until they are successfully saved as final records.
+
+If the user opens an existing record for editing, preserve its original saved data until the edited version is successfully saved.
+
+6. RECORD INCOME CALCULATION LOGIC
+This section is critical. Implement the financial calculation logic accurately.
+
+6.1 Individual Crew Income
+The EACH CREW AMOUNT represents the amount earned by one crew member for that fishing record.
+
+Every selected and attending crew member receives that amount as income.
+
+Formula:
+
+Individual Crew Income for a Record = EACH CREW AMOUNT
+
+Total Crew Allocation for a Record = EACH CREW AMOUNT × Number of Selected Crew Members
+
+Example:
+
+Each Crew Amount = ₹1,000
+Selected Crew Members = 5
+Total Crew Allocation = ₹5,000
+The application must add ₹1,000 to each of the five selected crew members' individual income accounts.
+
+6.2 Crew Income Aggregation
+Whenever a record is saved:
+
+Identify every selected crew member.
+Add the EACH CREW AMOUNT to that person's earned income.
+Store the relationship between the record and each selected crew member.
+Maintain an accurate individual earnings history.
+When a record is edited:
+
+Reverse the previous income allocations.
+Apply the updated allocations.
+Recalculate all affected crew balances.
+When a record is deleted:
+
+Remove that record's income contribution from every associated crew member.
+Recalculate their total earned income and remaining payable amounts.
+Update dashboard totals automatically.
+Never permanently add income twice when a saved record is edited or reopened.
+
+7. VIEW RECORD DETAILS
+Every saved record must be displayed in the Records list.
+
+Each record preview should show useful information such as:
+
+Record number.
+Date, when available.
+Full amount.
+Number of attending crew members.
+A suitable details icon.
+When the user opens a record, display its complete information.
+
+Record Detail Screen
+Display:
+
+DATE
+FULL AMOUNT
+OWNER AMOUNT
+EACH CREW AMOUNT
+SAVUKARI LABHAM
+REMAINING (MIGLI)
+EXPANSION (KHARCHU)
+Below the financial information, display the complete list of selected crew members.
+
+For every crew member, show:
+
+Serial number.
+Profile photo.
+Full name.
+Individual allocated income.
+Example:
+
+Ramesh — ₹1,000
+Suresh — ₹1,000
+Krishna — ₹1,000
+Ravi — ₹1,000
+Record Edit Function
+Provide a clearly visible EDIT button with a pencil icon.
+
+The user must be able to correct any previously entered field, change the attending crew members, and save the updated record.
+
+All affected financial totals and crew earnings must recalculate automatically.
+
+Record Delete Function
+Provide a DELETE button with a trash icon.
+
+Before deleting, display a confirmation dialog.
+
+After confirmation:
+
+Delete the selected record.
+Reverse its crew income allocations.
+Update all dashboard totals.
+Update all affected crew balances.
+Prevent accidental deletion.
+
+All records must support complete Create, Read, Update, and Delete functionality.
+
+8. SCREEN 3 — CREW MANAGEMENT
+This is another critical screen.
+
+The purpose of this screen is to manage all crew profiles and track their individual income, advances, and remaining payable balances.
+
+Every crew member must have an individual financial account.
+
+8.1 Crew Profile Cards
+Display all registered crew members in a clean, attractive list or card layout.
+
+Each card must contain:
+
+Profile photo.
+Full name.
+Total earned income.
+Total advance received.
+Remaining payable amount.
+Individual Financial Calculation
+TOTAL EARNED INCOME
+
+The sum of all EACH CREW AMOUNT allocations from records in which that person was selected.
+
+TOTAL ADVANCE
+
+The sum of all saved advance transactions for that crew member.
+
+REMAINING PAYABLE
+
+Formula:
+
+REMAINING PAYABLE = TOTAL EARNED INCOME − TOTAL ADVANCE
+
+Example:
+
+Total Earned Income: ₹25,000
+Total Advance: ₹8,000
+Remaining Payable: ₹17,000
+Display these three values clearly under the crew member's name.
+
+If the advance is greater than the earned income, do not show an incorrect positive payable amount.
+
+Instead, clearly indicate that the advance exceeds earned income and show the excess advance amount separately.
+
+If the balance is zero, display a status such as SETTLED.
+
+8.2 Crew Profile Actions
+Each crew profile must have suitable action icons.
+
+EDIT ICON
+
+Allow the user to edit:
+
+Profile photo.
+Full name.
+Mobile number.
+Changes must update the shared crew profile without damaging historical financial transactions.
+
+CALL ICON
+
+When the user clicks the call icon:
+
+Open the device's phone dialer.
+Automatically insert that crew member's registered mobile number.
+Allow the user to place the call.
+Hide or disable the call icon if no valid mobile number is available.
+
+DELETE / ARCHIVE ICON
+
+Protect financial history.
+
+If a crew member has existing records or advance transactions, do not allow permanent deletion of that profile.
+
+Instead, allow the user to archive or deactivate the profile so that:
+
+Historical records remain intact.
+Previous income and advance information remains accessible.
+The profile does not appear in new attendance selection by default.
+The user can still view historical financial information.
+If a profile has no financial history, allow permanent deletion after confirmation.
+
+Never delete a crew member's financial history accidentally.
+
+8.3 ADD CREW
+Provide a prominent ADD CREW button at the bottom of the screen.
+
+When clicked, display the same crew registration form used in the Records screen.
+
+Required fields:
+
+PROFILE PHOTO — OPTIONAL
+FULL NAME — REQUIRED
+MOBILE NUMBER — OPTIONAL
+Photo requirements:
+
+Capture using the camera.
+Upload from the device gallery.
+Store the selected image locally.
+Ensure that the image remains available without internet access.
+The same shared crew profile must appear in both the Crew Management screen and the Records screen.
+
+8.4 RECORD ADVANCE
+Next to the ADD CREW button, provide another prominent button:
+
+RECORD ADVANCE
+
+This function is essential for tracking money given to crew members before final settlement.
+
+Advance Entry Workflow
+When the user clicks RECORD ADVANCE:
+
+Display the registered crew members.
+Show each person's photo and name.
+Allow the user to select the crew member receiving the advance.
+Open an advance entry form for the selected person.
+Advance entry fields:
+
+CREW MEMBER — Selected profile.
+ADVANCE AMOUNT — Required numeric input.
+DATE — Use the current date by default, with the option to change it.
+NOTES — Optional.
+Allow the user to record an advance even if that crew member has not yet earned any income.
+
+Example:
+
+Crew Member: Ramesh
+Current Earned Income: ₹0
+Advance Amount: ₹5,000
+The application must accept and save this advance.
+
+After saving:
+
+Add the amount to that crew member's TOTAL ADVANCE.
+Recalculate the remaining payable amount.
+Update the crew profile card.
+Update the dashboard's TOTAL ADVANCE.
+Maintain a permanent advance transaction history until it is edited or deleted.
+Advance History
+Each crew member should have an individual financial detail view showing:
+
+Total earned income.
+Total advance received.
+Remaining payable.
+List of fishing records contributing to income.
+List of advance transactions.
+Dates and amounts for every transaction.
+Allow the user to inspect advance transaction details and correct or delete an incorrect advance entry after confirmation.
+
+Every advance edit or deletion must automatically update the related crew balance and dashboard totals.
+
+9. SCREEN 4 — SETTINGS & CUSTOMER SUPPORT
+This screen contains the application preferences and customer support information.
+
+9.1 SETTINGS
+Provide the following four settings.
+
+Setting 1 — IN WORDS
+Control: ON / OFF
+
+Purpose:
+
+When ON:
+
+Display financial amounts in words on the Main Dashboard.
+Display the converted amount below the numeric value.
+When OFF:
+
+Display only numeric values.
+Hide amount-in-words text.
+Default: ON.
+
+Setting 2 — IN WORDS LANGUAGE
+Control: Dropdown menu.
+
+Options:
+
+ENGLISH
+తెలుగు (TELUGU)
+Purpose:
+
+The language selected here must control the language used for all amount-in-words conversions.
+
+Examples:
+
+English: Twenty Five Thousand Rupees Only.
+
+Telugu: ఇరవై ఐదు వేల రూపాయలు మాత్రమే.
+
+Default: ENGLISH.
+
+Setting 3 — OWNER + SAHUKARI LABHAM TOTAL
+Control: ON / OFF
+
+Purpose:
+
+When ON:
+
+Display the OWNER + SAHUKARI LABHAM TOTAL card on the Main Dashboard.
+
+When OFF:
+
+Hide that card.
+
+Default: ON.
+
+Setting 4 — MIC
+Control: ON / OFF
+
+Purpose:
+
+When ON:
+
+Display microphone icons beside the applicable numeric input fields in the Records form.
+
+When OFF:
+
+Hide all microphone input icons.
+
+All manual numeric input fields must continue working regardless of this setting.
+
+Default: ON.
+
+All four settings must immediately affect their corresponding Main Dashboard or Records screen features.
+
+Save settings locally and retain them after application restarts.
+
+10. CLEAR ALL DATA
+Provide a clearly visible and easily identifiable button in the Settings screen:
+
+CLEAR ALL DATA
+
+This is a sensitive operation and must be implemented carefully.
+
+Required Behaviour
+When the user clicks CLEAR ALL DATA:
+
+Display a strong warning confirmation dialog.
+Ask the user to enter the application data-clear PIN.
+On a new installation, use the default PIN 1234, with 0000 also accepted as the alternate default PIN.
+Do not clear any data until the PIN is verified and the user explicitly confirms the action.
+Data That Must Be Deleted
+Clear all:
+
+Saved fishing records.
+Record drafts.
+Record-related attendance transactions.
+Advance transactions.
+Historical financial calculations.
+Dashboard financial totals.
+Data That Must Be Preserved
+Do NOT delete:
+
+Crew profile photos.
+Crew full names.
+Crew mobile numbers.
+After clearing:
+
+Keep every existing crew profile.
+Set all crew members' earned income to zero.
+Set all crew members' advance balances to zero.
+Set remaining payable balances to zero.
+Reset dashboard financial totals to zero.
+Keep the user's application settings unchanged unless the user specifically requests a settings reset.
+The application must recalculate all information from the remaining local data.
+
+Important: Before implementation, make it clear to the user that this operation permanently removes the saved financial history. Do not silently perform this action.
+
+Optionally allow the owner to change the data-clear PIN from a secure settings area.
+
+11. CUSTOMER SUPPORT
+At the bottom of the Settings screen, create a professional CUSTOMER SUPPORT section.
+
+Display the following support information:
+
+English Message:
+
+"Have any questions or need assistance? Please contact us using the phone number or email address provided below."
+
+Telugu Message:
+
+"మీకు ఏవైనా సందేహాలు ఉన్నా లేదా సహాయం కావాలన్నా, క్రింద ఇచ్చిన మొబైల్ నంబర్ లేదా ఈమెయిల్ ద్వారా మమ్మల్ని సంప్రదించండి."
+
+Contact Information
+BR FISHING TECH
+
+RAITHI DHARMARAJU
+
+Mobile Number: 9040721920
+
+Email: dharmarajuraithi@zohomail.in
+
+Contact Actions
+Phone Number
+
+When the user clicks 9040721920:
+
+Open the device phone dialer.
+Automatically insert 9040721920.
+Allow the user to initiate the call.
+Email Address
+
+When the user clicks the email address:
+
+Open the Gmail compose screen when Gmail is installed and supported.
+Automatically insert dharmarajuraithi@zohomail.in as the recipient.
+If Gmail is unavailable, open the device's default email application using a standard mailto link.
+Keep this section simple and easy to understand.
+
+12. OFFLINE-FIRST APPLICATION REQUIREMENTS
+THIS IS A CRITICAL PROJECT REQUIREMENT. THE APPLICATION MUST WORK COMPLETELY OFFLINE FOR ALL CORE FEATURES.
+
+Fishermen may use the application in coastal waters or locations where mobile internet is unavailable.
+
+Therefore, do not design the application around continuous internet connectivity.
+
+12.1 Offline Features
+The following features must work without an internet connection:
+
+Application startup.
+Main Dashboard.
+Creating fishing records.
+Reading saved records.
+Editing records.
+Deleting records.
+Adding crew members.
+Editing crew profiles.
+Capturing and saving profile photos.
+Selecting crew attendance.
+Calculating individual income.
+Recording advances.
+Calculating remaining payable balances.
+Viewing historical records.
+Settings.
+Amount-in-words conversion.
+All local financial calculations.
+12.2 Local Database
+Use a reliable local database such as:
+
+SQLite for a native mobile implementation.
+IndexedDB for an installable web/PWA implementation.
+Prefer an Android-first architecture using Flutter and SQLite if building a native Android application.
+
+No Firebase, Supabase, cloud database, or mandatory backend connection is required for this offline-first version.
+
+All financial records and crew profiles must be stored on the user's device.
+
+12.3 Offline Image Storage
+Profile photos must be saved locally.
+
+Do not rely on remote image URLs.
+
+Compress images appropriately to reduce device storage usage while maintaining acceptable photo quality.
+
+12.4 Offline App Icons and Assets
+Bundle all required icons, fonts, and essential UI assets with the application.
+
+Do not load essential icons, fonts, or application screens from external websites.
+
+12.5 Data Backup Recommendation
+Provide an optional local backup and restore feature if possible.
+
+Export application records and crew information into a backup file.
+Allow the user to import a previously exported backup.
+Do not require cloud storage.
+Make backup and restore compatible with the offline-first data model.
+This is particularly important because application data stored only on a device may be lost if the device is damaged, reset, or the application is uninstalled.
+
+13. UI/UX DESIGN REQUIREMENTS
+Create a premium, modern, professional user interface specifically designed for Indian fishermen.
+
+Design Style
+Marine-inspired visual appearance.
+Clean and minimal layout.
+Professional financial dashboard.
+Modern card-based design.
+Attractive but simple icons.
+Clear typography.
+Strong contrast for outdoor visibility.
+Large touch-friendly buttons.
+Easy navigation.
+Proper spacing between input fields and cards.
+Responsive design for different Android screen sizes.
+Suggested Colour Palette
+Primary: Deep Ocean Blue (#0A3D62)
+Secondary: Light Blue (#74B9FF)
+Background: Clean White / Light Grey
+Cards: White with subtle shadows.
+Success: Green.
+Warning: Orange.
+Delete / Destructive Actions: Red.
+Text: Dark Navy / Dark Grey.
+Maintain a consistent visual identity throughout all four screens.
+
+Icon Requirements
+Use modern, recognizable icons for every important action.
+
+Preferred icon libraries:
+
+Google Material Symbols / Material Icons.
+Lucide Icons.
+Use suitable icons such as:
+
+Dashboard: Layout Dashboard / Home
+Records: Clipboard List / Receipt
+Crew: Users / User Round
+Settings: Settings
+Add: Plus
+Save: Save
+Clear: Eraser
+Edit: Pencil
+Delete: Trash
+Call: Phone
+Email: Mail
+Advance: Wallet
+Microphone: Mic
+Date: Calendar
+Money: Indian Rupee / Wallet
+Attendance: Circle Check
+Use a consistent icon family and visual size.
+
+Do not use random emojis as functional icons.
+
+Do not rely on externally fetched Google favicon URLs. Use bundled Material Symbols or Lucide icon assets so that icons always work offline.
+
+14. DATABASE ARCHITECTURE AND DATA INTEGRITY
+Design a structured local database with clear relationships.
+
+At a minimum, maintain the following entities:
+
+A. CREW TABLE
+Suggested fields:
+
+crew_id
+profile_photo
+full_name
+mobile_number
+created_at
+updated_at
+is_archived
+B. RECORDS TABLE
+Suggested fields:
+
+record_id
+record_number
+date
+full_amount
+owner_amount
+each_crew_amount
+savukari_labham
+remaining_migli
+expansion_kharchu
+status (draft / saved)
+created_at
+updated_at
+C. RECORD CREW ATTENDANCE TABLE
+Suggested fields:
+
+attendance_id
+record_id
+crew_id
+crew_name_snapshot
+serial_number
+allocated_income
+This table must connect each saved fishing record with the crew members who attended that trip.
+
+D. ADVANCE TRANSACTIONS TABLE
+Suggested fields:
+
+advance_id
+crew_id
+amount
+date
+notes
+created_at
+updated_at
+E. APP SETTINGS TABLE
+Suggested fields:
+
+in_words_enabled
+in_words_language
+owner_sahukari_total_enabled
+microphone_enabled
+clear_data_pin
+Use proper foreign-key relationships and database transactions wherever supported.
+
+Data Integrity Rules
+Never create duplicate crew income when editing a record.
+Never retain income from a deleted record.
+Never lose advance history when editing crew profiles.
+Never allow a crew profile's name or photo edit to break previous transaction relationships.
+Preserve historical crew names in old records where appropriate.
+Prevent accidental duplicate submissions when the user taps SAVE repeatedly.
+Calculate all financial summaries from the source transactions rather than maintaining unreliable manually updated totals.
+Ensure that record edits, deletions, and advance changes are handled atomically.
+15. VALIDATION AND ERROR HANDLING
+Implement proper validation throughout the application.
+
+Record Validation
+FULL AMOUNT is required.
+OWNER AMOUNT is required.
+EACH CREW AMOUNT is required.
+SAVUKARI LABHAM is required.
+REMAINING (MIGLI) is optional.
+EXPANSION (KHARCHU) is optional.
+Date is optional.
+Numeric fields must accept valid non-negative numbers only.
+At least one crew member should be selected before saving a fishing record.
+Show clear error messages beside invalid fields.
+Crew Validation
+Full name is required.
+Photo is optional.
+Mobile number is optional.
+Validate the mobile number when provided.
+Prevent accidental duplicate profile creation.
+Advance Validation
+A crew member must be selected.
+Advance amount is required and must be greater than zero.
+Date must be valid.
+Allow advance entry even when that person's earned income is zero.
+General Error Handling
+Use simple, understandable messages.
+
+Examples:
+
+Please enter Full Amount.
+Please enter Owner Amount.
+Please select at least one crew member.
+Record saved successfully.
+Crew member added successfully.
+Advance recorded successfully.
+Are you sure you want to delete this record?
+Incorrect PIN. Please try again.
+No records available.
+16. IMPORTANT FINANCIAL CALCULATION RULES
+Use these exact business rules.
+
+Dashboard Totals
+FULL AMOUNT TOTAL = Sum of FULL AMOUNT from all saved records.
+
+OWNER AMOUNT TOTAL = Sum of OWNER AMOUNT from all saved records.
+
+EACH CREW AMOUNT TOTAL = Sum of all individual crew allocations across all saved records.
+
+SAVUKARI LABHAM TOTAL = Sum of SAVUKARI LABHAM from all saved records.
+
+REMAINING (MIGLI) TOTAL = Sum of REMAINING (MIGLI) from all saved records.
+
+EXPANSION (KHARCHU) TOTAL = Sum of EXPANSION (KHARCHU) from all saved records.
+
+TOTAL CREW = Number of registered crew profiles, including archived profiles if the label is intended to represent all registered profiles. Clearly distinguish active crew members when useful.
+
+TOTAL ADVANCE = Sum of all advance transactions for all crew members.
+
+OWNER + SAHUKARI LABHAM TOTAL = OWNER AMOUNT TOTAL + SAVUKARI LABHAM TOTAL.
+
+For optional blank financial fields, treat the value as zero for calculations while keeping the original blank display where appropriate.
+
+Individual Crew Financial Totals
+TOTAL EARNED INCOME = Sum of the individual's allocated income across all saved records.
+
+TOTAL ADVANCE = Sum of the individual's saved advance transactions.
+
+REMAINING PAYABLE = TOTAL EARNED INCOME − TOTAL ADVANCE.
+
+If REMAINING PAYABLE is positive, show the amount the owner still needs to pay.
+
+If REMAINING PAYABLE is zero, show SETTLED.
+
+If REMAINING PAYABLE is negative, show the excess advance amount separately. Do not incorrectly show it as money owed to the crew member.
+
+Important Clarification
+Do not assume that FULL AMOUNT must always equal the sum of every other field.
+
+The application must store the values entered by the user and calculate the specifically defined totals accurately. If useful, display a non-blocking warning when the figures do not reconcile, but never silently change the user's entered amounts.
+
+All calculations must be tested for record creation, editing, deletion, and advance modifications.
+
+17. PERFORMANCE AND USABILITY
+The application must:
+
+Open quickly.
+Work smoothly on budget Android devices.
+Avoid unnecessary animations.
+Use lightweight images.
+Handle a large number of records efficiently.
+Support hundreds or thousands of fishing records.
+Keep the interface responsive.
+Prevent accidental double-taps from creating duplicate records.
+Provide clear loading, success, and error feedback.
+Preserve data when the application is closed or restarted.
+Avoid unnecessary battery and storage consumption.
+Use appropriate confirmation dialogs for destructive actions.
+
+Do not make important functions difficult to find.
+
+18. TESTING AND ACCEPTANCE CRITERIA
+Before considering the application complete, test the following scenarios.
+
+Test 1 — Create a Record
+Create a record with:
+
+Full Amount: ₹50,000
+Owner Amount: ₹15,000
+Each Crew Amount: ₹1,000
+Savukari Labham: ₹5,000
+Remaining: ₹2,000
+Expenses: ₹3,000
+Selected Crew Members: 5
+Expected result:
+
+Record is saved.
+Each selected crew member receives ₹1,000 in recorded income.
+Total crew allocation becomes ₹5,000.
+Dashboard totals update correctly.
+Record details show all five crew members with their serial numbers.
+Test 2 — Crew Income Aggregation
+Create another record and select some of the same crew members.
+
+Expected result:
+
+Their previous income must be retained.
+Their new earnings must be added.
+Other crew members must not receive income from records they did not attend.
+Test 3 — Record Editing
+Edit a previous record and change its crew attendance or EACH CREW AMOUNT.
+
+Expected result:
+
+Reverse the previous allocation.
+Apply the new allocation.
+Recalculate every affected crew member's earnings.
+Update the dashboard.
+Test 4 — Record Deletion
+Delete a previously saved record.
+
+Expected result:
+
+Record disappears from the Records list.
+Its financial values are removed from dashboard totals.
+Its income allocation is removed from each associated crew member.
+Advance transactions remain unchanged.
+Test 5 — Advance Entry
+Select a crew member and record an advance of ₹5,000.
+
+Expected result:
+
+Total Advance increases by ₹5,000.
+The selected person's remaining payable amount decreases by ₹5,000.
+Dashboard TOTAL ADVANCE updates correctly.
+Test 6 — Advance Without Income
+Select a newly registered crew member with zero income.
+
+Record an advance of ₹3,000.
+
+Expected result:
+
+Advance is saved successfully.
+Total earned income remains zero.
+Excess advance of ₹3,000 is displayed.
+The application must not reject the transaction.
+Test 7 — Crew Editing
+Edit a crew member's name, photo, or mobile number.
+
+Expected result:
+
+The profile updates everywhere.
+Previous financial transactions remain intact.
+Test 8 — Crew Deletion Protection
+Try deleting a crew member who has previous records or advance transactions.
+
+Expected result:
+
+Permanent deletion is blocked.
+Offer the option to archive the profile.
+Historical financial information remains accessible.
+Test 9 — Amounts in Words
+Switch the language between English and Telugu.
+
+Expected result:
+
+Every relevant dashboard amount is displayed in the selected language.
+Turning In Words OFF hides the text.
+Turning it ON displays the text again.
+Test 10 — Offline Operation
+Turn off mobile data and Wi-Fi.
+
+Expected result:
+
+The application still opens.
+Saved data remains available.
+All core record, crew, advance, and calculation functions continue working.
+No mandatory internet request blocks application use.
+Test 11 — Clear All Data
+Enter the accepted default PIN and confirm Clear All Data.
+
+Expected result:
+
+All records and advance transactions are deleted.
+Dashboard financial totals become zero.
+Crew profiles, names, photos, and mobile numbers remain.
+Crew income and advance balances become zero.
+Test 12 — App Restart
+Close and reopen the application.
+
+Expected result:
+
+All saved records, crew profiles, settings, and financial summaries remain available unless explicitly deleted.
+19. FINAL DEVELOPMENT INSTRUCTIONS
+Build MY CREW as a complete, functional, offline-first application — not merely a visual prototype.
+
+Prioritize the following in order:
+
+Accurate financial calculation logic.
+Reliable local data storage.
+Correct crew income aggregation.
+Correct advance management.
+Complete Records CRUD operations.
+Crew profile management.
+A clear and attractive Main Dashboard.
+Telugu and English amount-in-words conversion.
+Offline voice input wherever the device supports it.
+Professional UI/UX and smooth navigation.
+Do not leave buttons non-functional.
+
+Do not use dummy financial calculations.
+
+Do not use static sample data in the final production application.
+
+Do not make internet connectivity a requirement for normal application usage.
+
+All screens must share the same database and maintain consistent information.
+
+Every change to records, crew profiles, or advances must be reflected in all related screens.
+
+Before completing the project, verify every acceptance test described above.
+
+FINAL GOAL:
+
+Create a reliable, attractive, simple-to-use, fully offline fishing crew income and advance management application that helps Indian fishermen calculate and distribute their fishing income accurately, reduces manual work, and saves valuable time after every fishing trip.
+
+APPLICATION BRANDING:
+
+MY CREW
+Developed by BR FISHING TECH
+
+
+RAITHI DHARMARAJU

@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant px-lg py-md flex flex-col">
+      <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">SETTINGS</h1>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Manage Your Application Preferences</p>
+    </header>
+
+    <main class="flex-1 px-lg pt-lg pb-28 flex flex-col gap-lg">
+
+      <!-- DISPLAY PREFERENCES -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant px-xs" data-design-text-token="label-md">DISPLAY PREFERENCES</h2>
+        <div class="bg-light-surface-card border border-light-outline-variant rounded-card divide-y divide-light-outline-variant shadow-sm">
+
+          <!-- Setting 1: IN WORDS -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="w-9 h-9 rounded-DEFAULT bg-primary-tint text-secondary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">text_fields</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">IN WORDS</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Display financial amounts in words on the dashboard.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" data-switch class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change">
+              <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+          <!-- Setting 2: IN WORDS LANGUAGE -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-9 h-9 rounded-DEFAULT bg-primary-tint text-secondary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+              </span>
+              <label for="wordsLangSelect" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">IN WORDS LANGUAGE</label>
+            </div>
+            <select id="wordsLangSelect" class="rounded-input border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface py-xs px-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="en">English</option>
+              <option value="te">తెలుగు (Telugu)</option>
+            </select>
+          </div>
+
+          <!-- Setting 3: OWNER + SAHUKARI LABHAM TOTAL -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="w-9 h-9 rounded-DEFAULT bg-primary-tint text-secondary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calculate</span>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">OWNER + SAHUKARI LABHAM TOTAL</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Show or hide the combined financial total on the dashboard.</span>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" data-switch class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change">
+              <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change"></span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- INPUT PREFERENCES -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant px-xs" data-design-text-token="label-md">INPUT PREFERENCES</h2>
+        <div class="bg-light-surface-card border border-light-outline-variant rounded-card shadow-sm p-lg flex items-center justify-between gap-md">
+          <div class="flex items-start gap-md">
+            <span class="w-9 h-9 rounded-DEFAULT bg-primary-tint text-secondary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+            </span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">MICROPHONE INPUT</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Enable or disable voice-based number entry.</span>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" data-switch class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change">
+            <span class="inline-block h-5 w-5 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DATA MANAGEMENT -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-md text-error-text px-xs" data-design-text-token="label-md">DATA MANAGEMENT</h2>
+        <div class="bg-error-container border border-error/20 rounded-card p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="w-10 h-10 rounded-DEFAULT bg-error text-on-error inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-error-container" data-design-text-token="label-lg">Clear Financial Records</span>
+              <span class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">Crew profiles will be preserved.</span>
+            </div>
+          </div>
+          <button id="clearAllDataBtn" type="button" class="px-md py-sm rounded-button bg-error text-on-error font-label shrink-0 hover:opacity-90">
+            <span class="font-label text-label-md" data-design-text-token="label-md">CLEAR ALL DATA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CUSTOMER SUPPORT -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-label text-label-md text-light-on-surface-variant px-xs" data-design-text-token="label-md">CUSTOMER SUPPORT</h2>
+        <div class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+            Have any questions or need assistance? Please contact us using the phone number or email address below.
+          </p>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            మీకు ఏవైనా సందేహాలు ఉన్నా లేదా సహాయం కావాలన్నా, క్రింద ఇచ్చిన మొబైల్ నంబర్ లేదా ఈమెయిల్ ద్వారా మమ్మల్ని సంప్రదించండి.
+          </p>
+          <div class="pt-sm border-t border-light-outline-variant flex flex-col gap-xs">
+            <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">BR FISHING TECH</span>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">RAITHI DHARMARAJU</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <a href="tel:9040721920" class="flex items-center gap-sm p-md rounded-button bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">phone</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">9040721920</span>
+            </a>
+            <a href="mailto:dharmarajuraithi@zohomail.in" class="flex items-center gap-sm p-md rounded-button bg-primary-tint text-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+              <span class="font-label text-label-sm break-all" data-design-text-token="label-sm">dharmarajuraithi@zohomail.in</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- APP INFORMATION FOOTER -->
+      <footer class="text-center py-md flex flex-col items-center gap-xs">
+        <span class="font-headline text-label-lg text-primary" data-design-text-token="label-lg">MY CREW</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Version 1.0.0</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Developed by BR FISHING TECH</span>
+      </footer>
+
+    </main>
+
+    <!-- PIN Verification Modal -->
+    <dialog id="pinModal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="mb-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Confirm Clear All Data</h2>
+      </header>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-lg" data-design-text-token="body-md">Are you sure you want to clear all financial records and advance transactions? Crew profiles will be preserved.</p>
+      <label class="flex flex-col gap-xs mb-xl">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Enter Security PIN</span>
+        <div class="relative flex items-center">
+          <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" class="w-full min-h-12 pl-md pr-11 rounded-input border border-light-outline-variant font-mono text-mono-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button id="togglePinBtn" type="button" aria-label="Show PIN" class="absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+        <span id="pinError" hidden class="font-body text-body-sm text-error-text" data-design-text-token="body-sm">Incorrect PIN. Please try again.</span>
+      </label>
+      <footer class="grid grid-cols-2 gap-md">
+        <button id="cancelPinBtn" type="button" class="min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+        <button id="continuePinBtn" type="button" class="min-h-11 rounded-button bg-error text-on-error font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CONTINUE</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-card border-t border-light-outline-variant">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-18 px-sm py-xs">
+        <a href="../dashboard/MainDashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+        </a>
+        <a href="../records/RecordsList.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Records</span>
+        </a>
+        <a href="../crew-management/CrewManagement.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Crew</span>
+        </a>
+        <a href="Settings.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-primary">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full bg-primary-tint text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-switch]').forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          var checked = sw.getAttribute('aria-checked') === 'true';
+          sw.setAttribute('aria-checked', String(!checked));
+          var knob = sw.querySelector('span');
+          if (!checked) {
+            sw.classList.remove('bg-light-outline');
+            sw.classList.add('bg-primary');
+            knob.classList.remove('translate-x-1');
+            knob.classList.add('translate-x-6');
+          } else {
+            sw.classList.remove('bg-primary');
+            sw.classList.add('bg-light-outline');
+            knob.classList.remove('translate-x-6');
+            knob.classList.add('translate-x-1');
+          }
+        });
+      });
+
+      var pinModal = document.getElementById('pinModal');
+      var pinInput = document.getElementById('pinInput');
+      var pinError = document.getElementById('pinError');
+      document.getElementById('clearAllDataBtn').addEventListener('click', function () {
+        pinError.hidden = true;
+        pinInput.value = '';
+        pinModal.showModal();
+      });
+      document.getElementById('cancelPinBtn').addEventListener('click', function () {
+        pinModal.close();
+      });
+      document.getElementById('togglePinBtn').addEventListener('click', function () {
+        var isPwd = pinInput.type === 'password';
+        pinInput.type = isPwd ? 'text' : 'password';
+        this.querySelector('.material-symbols-outlined').textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+      document.getElementById('continuePinBtn').addEventListener('click', function () {
+        if (!pinInput.value.trim()) {
+          pinError.hidden = false;
+        } else {
+          pinModal.close();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

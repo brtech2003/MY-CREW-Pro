@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — New Record</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-card border-b border-light-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <button id="backBtn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-11 h-11 rounded-button bg-light-surface-subtle text-primary hover:bg-primary-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">NEW RECORD</h1>
+          <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #004</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Form Content -->
+    <main class="flex-1 px-lg pt-lg pb-28 flex flex-col gap-xl">
+      <form id="recordForm" class="flex flex-col gap-xl" novalidate>
+
+        <!-- Section A — BASIC INFORMATION -->
+        <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Record Information</h2>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Trip Date (Optional)</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-lg text-secondary pointer-events-none" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+              </span>
+              <input id="tripDate" type="text" placeholder="DD/MM/YYYY" value="26/12/2026" class="w-full min-h-[48px] pl-11 pr-lg py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </div>
+          </label>
+        </section>
+
+        <!-- Section B — FINANCIAL DETAILS -->
+        <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Income Details</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">FULL AMOUNT (₹)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+                </span>
+                <input type="text" inputmode="numeric" placeholder="0" class="amount-input w-full min-h-[48px] pl-11 pr-11 py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                <button type="button" aria-label="Voice input for Full Amount" class="mic-btn absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-secondary hover:bg-primary-tint">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                </button>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">OWNER AMOUNT (₹)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+                </span>
+                <input type="text" inputmode="numeric" placeholder="0" class="amount-input w-full min-h-[48px] pl-11 pr-11 py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                <button type="button" aria-label="Voice input for Owner Amount" class="mic-btn absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-secondary hover:bg-primary-tint">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                </button>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">EACH CREW AMOUNT (₹)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+                </span>
+                <input type="text" inputmode="numeric" placeholder="0" class="amount-input w-full min-h-[48px] pl-11 pr-11 py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                <button type="button" aria-label="Voice input for Each Crew Amount" class="mic-btn absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-secondary hover:bg-primary-tint">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                </button>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">SAVUKARI LABHAM (₹)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+                </span>
+                <input type="text" inputmode="numeric" placeholder="0" class="amount-input w-full min-h-[48px] pl-11 pr-11 py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                <button type="button" aria-label="Voice input for Savukari Labham" class="mic-btn absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-secondary hover:bg-primary-tint">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                </button>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">REMAINING (MIGLI) (₹)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+                </span>
+                <input type="text" inputmode="numeric" placeholder="0" class="amount-input w-full min-h-[48px] pl-11 pr-11 py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                <button type="button" aria-label="Voice input for Remaining Migli" class="mic-btn absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-secondary hover:bg-primary-tint">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                </button>
+              </div>
+            </label>
+
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">EXPANSION (KHARCHU) (₹)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+                </span>
+                <input type="text" inputmode="numeric" placeholder="0" class="amount-input w-full min-h-[48px] pl-11 pr-11 py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-lg text-light-on-surface tabular-nums focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+                <button type="button" aria-label="Voice input for Expansion Kharchu" class="mic-btn absolute right-sm w-9 h-9 rounded-button inline-flex items-center justify-center text-secondary hover:bg-primary-tint">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                </button>
+              </div>
+            </label>
+
+          </div>
+        </section>
+
+        <!-- Section C — CREW ATTENDANCE -->
+        <section class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Select Attended Crew</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select the crew members who attended this trip.</p>
+          </div>
+
+          <div id="crewAttendanceGrid" class="grid grid-cols-2 md:grid-cols-3 gap-sm">
+            <!-- Crew 1 (Pre-selected #1) -->
+            <button type="button" data-crew-card data-selected="true" class="relative rounded-profile p-md border-2 border-secondary bg-primary-tint flex flex-col items-center gap-xs text-center transition-colors duration-state-change">
+              <span data-serial class="absolute top-sm left-sm w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center">1</span>
+              <span data-check class="absolute top-sm right-sm text-secondary">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </span>
+              <img src="images/image_1.png" alt="Raju Konda" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant mt-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Raju Konda</span>
+            </button>
+
+            <!-- Crew 2 (Pre-selected #2) -->
+            <button type="button" data-crew-card data-selected="true" class="relative rounded-profile p-md border-2 border-secondary bg-primary-tint flex flex-col items-center gap-xs text-center transition-colors duration-state-change">
+              <span data-serial class="absolute top-sm left-sm w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center">2</span>
+              <span data-check class="absolute top-sm right-sm text-secondary">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </span>
+              <img src="images/image_2.png" alt="Venkat Rao" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant mt-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Venkat Rao</span>
+            </button>
+
+            <!-- Crew 3 (Unselected) -->
+            <button type="button" data-crew-card data-selected="false" class="relative rounded-profile p-md border border-light-outline-variant bg-light-surface-card flex flex-col items-center gap-xs text-center transition-colors duration-state-change">
+              <span data-serial hidden class="absolute top-sm left-sm w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center"></span>
+              <span data-check class="absolute top-sm right-sm text-light-outline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">radio_button_unchecked</span>
+              </span>
+              <img src="images/image_3.png" alt="Suresh Babu" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant mt-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Suresh Babu</span>
+            </button>
+
+            <!-- Crew 4 (Unselected) -->
+            <button type="button" data-crew-card data-selected="false" class="relative rounded-profile p-md border border-light-outline-variant bg-light-surface-card flex flex-col items-center gap-xs text-center transition-colors duration-state-change">
+              <span data-serial hidden class="absolute top-sm left-sm w-6 h-6 rounded-full bg-primary text-on-primary font-mono text-label-sm inline-flex items-center justify-center"></span>
+              <span data-check class="absolute top-sm right-sm text-light-outline">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">radio_button_unchecked</span>
+              </span>
+              <img src="images/image_4.png" alt="Murali Krishna" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant mt-sm">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Murali Krishna</span>
+            </button>
+          </div>
+
+          <button id="openAddCrewBtn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-xs min-h-12 px-lg py-sm rounded-button bg-light-surface-card border border-secondary text-secondary font-label hover:bg-primary-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">ADD CREW</span>
+          </button>
+        </section>
+
+        <!-- Form Action Buttons -->
+        <div class="grid grid-cols-3 gap-md">
+          <button id="clearFormBtn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="col-span-1 min-h-12 px-md py-sm rounded-button bg-light-surface-card border border-light-outline-variant text-light-on-surface-variant font-label hover:bg-light-surface-subtle transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">CLEAR</span>
+          </button>
+          <button id="saveRecordBtn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="col-span-2 min-h-12 px-xl py-sm rounded-button bg-primary text-on-primary font-label hover:bg-secondary active:scale-[0.99] transition-[transform,background-color] duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE RECORD</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" hidden role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-lg py-md rounded-button bg-primary text-on-primary shadow-lg flex items-center gap-sm">
+      <span class="material-symbols-outlined text-[20px] text-light-blue" aria-hidden="true">check_circle</span>
+      <span id="toastText" class="font-label text-label-md" data-design-text-token="label-md">Record saved successfully.</span>
+    </div>
+
+    <!-- Modal: Add New Crew -->
+    <dialog id="addCrewModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="flex items-center justify-between mb-lg">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Add New Crew</h2>
+        <button type="button" data-close-modal="addCrewModal" aria-label="Close dialog" class="w-9 h-9 rounded-button bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-md mb-xl">
+        <div class="flex flex-col items-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-primary-tint border border-light-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">person</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-button bg-light-surface-subtle text-primary font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Camera</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-button bg-light-surface-subtle text-primary font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
+            </button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+          <input id="newCrewName" type="text" placeholder="Enter crew member name" class="w-full min-h-12 px-md rounded-input border border-light-outline-variant text-body-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile Number</span>
+          <input id="newCrewPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" class="w-full min-h-12 px-md rounded-input border border-light-outline-variant text-body-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </div>
+      <footer class="grid grid-cols-2 gap-md">
+        <button type="button" data-close-modal="addCrewModal" class="min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+        <button id="saveNewCrewBtn" type="button" class="min-h-11 rounded-button bg-primary text-on-primary font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE CREW</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Modal: Unsaved Changes -->
+    <dialog id="unsavedModal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="mb-sm">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Unsaved Changes</h2>
+      </header>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-xl" data-design-text-token="body-md">You have unsaved changes. What would you like to do?</p>
+      <footer class="flex flex-col gap-sm">
+        <button id="unsavedSaveBtn" type="button" class="w-full min-h-11 rounded-button bg-primary text-on-primary font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE</span>
+        </button>
+        <button id="unsavedDraftBtn" type="button" class="w-full min-h-11 rounded-button bg-primary-tint text-primary font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE AS DRAFT</span>
+        </button>
+        <a href="../records/RecordsList.html" class="w-full min-h-11 rounded-button bg-error text-on-error font-label inline-flex items-center justify-center">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">DISCARD</span>
+        </a>
+        <button type="button" data-close-modal="unsavedModal" class="w-full min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      var selectionOrder = [];
+      var cards = document.querySelectorAll('[data-crew-card]');
+      cards.forEach(function (card, idx) {
+        if (card.getAttribute('data-selected') === 'true') {
+          selectionOrder.push(card);
+        }
+        card.addEventListener('click', function () {
+          var isSelected = card.getAttribute('data-selected') === 'true';
+          if (isSelected) {
+            card.setAttribute('data-selected', 'false');
+            selectionOrder = selectionOrder.filter(function (c) { return c !== card; });
+          } else {
+            card.setAttribute('data-selected', 'true');
+            selectionOrder.push(card);
+          }
+          refreshSelectionUI();
+        });
+      });
+
+      function refreshSelectionUI() {
+        cards.forEach(function (card) {
+          var isSel = card.getAttribute('data-selected') === 'true';
+          var badge = card.querySelector('[data-serial]');
+          var check = card.querySelector('[data-check] .material-symbols-outlined');
+          var checkWrap = card.querySelector('[data-check]');
+          if (isSel) {
+            var num = selectionOrder.indexOf(card) + 1;
+            card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-card');
+            card.classList.add('border-2', 'border-secondary', 'bg-primary-tint');
+            badge.hidden = false;
+            badge.textContent = num;
+            checkWrap.classList.remove('text-light-outline');
+            checkWrap.classList.add('text-secondary');
+            check.textContent = 'check_circle';
+            check.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            card.classList.remove('border-2', 'border-secondary', 'bg-primary-tint');
+            card.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-card');
+            badge.hidden = true;
+            checkWrap.classList.remove('text-secondary');
+            checkWrap.classList.add('text-light-outline');
+            check.textContent = 'radio_button_unchecked';
+            check.style.fontVariationSettings = "'FILL' 0";
+          }
+        });
+      }
+
+      var toast = document.getElementById('toastBanner');
+      var toastText = document.getElementById('toastText');
+      function showToast(msg) {
+        toastText.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2400);
+      }
+
+      document.getElementById('openAddCrewBtn').addEventListener('click', function () {
+        document.getElementById('addCrewModal').showModal();
+      });
+      document.getElementById('backBtn').addEventListener('click', function () {
+        document.getElementById('unsavedModal').showModal();
+      });
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById(btn.getAttribute('data-close-modal')).close();
+        });
+      });
+      document.getElementById('saveNewCrewBtn').addEventListener('click', function () {
+        document.getElementById('addCrewModal').close();
+        showToast('Crew member added successfully.');
+      });
+      document.getElementById('clearFormBtn').addEventListener('click', function () {
+        document.querySelectorAll('.amount-input').forEach(function (inp) { inp.value = ''; });
+        showToast('Form cleared.');
+      });
+      document.getElementById('recordForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        showToast('Record saved successfully.');
+      });
+      document.getElementById('unsavedSaveBtn').addEventListener('click', function () {
+        document.getElementById('unsavedModal').close();
+        showToast('Record saved successfully.');
+      });
+      document.getElementById('unsavedDraftBtn').addEventListener('click', function () {
+        document.getElementById('unsavedModal').close();
+        showToast('Draft saved.');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — Crew Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">CREW MANAGEMENT</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Manage Crew &amp; Payments</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg pt-lg pb-40 flex flex-col gap-lg">
+
+      <!-- Compact Summary -->
+      <section aria-label="Crew Summary" class="grid grid-cols-2 gap-md">
+        <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-md shadow-sm flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-primary-container text-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOTAL CREW</span>
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">4</span>
+          </div>
+        </article>
+        <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-md shadow-sm flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-warning-container text-warning-text shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOTAL ADVANCE</span>
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">₹31,000</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Crew Search -->
+      <section aria-label="Search Crew">
+        <label class="relative flex items-center">
+          <span class="sr-only">Search crew by name</span>
+          <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </span>
+          <input id="crewSearchInput" type="search" placeholder="Search crew by name..." class="w-full min-h-[48px] pl-11 pr-lg py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+      </section>
+
+      <!-- Crew Profile Cards -->
+      <section aria-label="Crew Members" class="flex flex-col gap-md">
+
+        <!-- Card 1: Normal Payable -->
+        <article data-crew-item data-name="raju konda" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <a href="../crew-details/CrewDetails.html" class="flex items-center gap-md flex-1 min-w-0">
+              <img src="images/image_1.png" alt="Raju Konda" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="flex flex-col min-w-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Raju Konda</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">9848011223</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-xs shrink-0">
+              <a href="../crew-details/CrewDetails.html" aria-label="Edit Raju Konda" class="w-9 h-9 rounded-button bg-light-surface-subtle text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </a>
+              <a href="tel:9848011223" aria-label="Call Raju Konda" class="w-9 h-9 rounded-button bg-primary-tint text-secondary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              </a>
+              <a href="../crew-details/CrewDetails.html" aria-label="More actions for Raju Konda" class="w-9 h-9 rounded-button bg-light-surface-subtle text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+              </a>
+            </div>
+          </div>
+          <a href="../crew-details/CrewDetails.html" class="grid grid-cols-3 gap-sm">
+            <div class="rounded-DEFAULT bg-primary-tint p-sm">
+              <span class="block font-label text-label-sm text-secondary" data-design-text-token="label-sm">Total Income</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹25,000</span>
+            </div>
+            <div class="rounded-DEFAULT bg-warning-container p-sm">
+              <span class="block font-label text-label-sm text-warning-text" data-design-text-token="label-sm">Total Advance</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8,000</span>
+            </div>
+            <div class="rounded-DEFAULT bg-success-container p-sm">
+              <span class="block font-label text-label-sm text-success-text" data-design-text-token="label-sm">Payable</span>
+              <span class="font-headline text-title-md text-success-text tabular-nums" data-design-text-token="title-md">₹17,000</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Card 2: Excess Advance -->
+        <article data-crew-item data-name="venkat rao" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <a href="../crew-details/CrewDetails.html" class="flex items-center gap-md flex-1 min-w-0">
+              <img src="images/image_2.png" alt="Venkat Rao" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="flex flex-col min-w-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Venkat Rao</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">9440122334</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-xs shrink-0">
+              <a href="../crew-details/CrewDetails.html" aria-label="Edit Venkat Rao" class="w-9 h-9 rounded-button bg-light-surface-subtle text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </a>
+              <a href="tel:9440122334" aria-label="Call Venkat Rao" class="w-9 h-9 rounded-button bg-primary-tint text-secondary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              </a>
+              <a href="../crew-details/CrewDetails.html" aria-label="More actions for Venkat Rao" class="w-9 h-9 rounded-button bg-light-surface-subtle text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+              </a>
+            </div>
+          </div>
+          <a href="../crew-details/CrewDetails.html" class="grid grid-cols-3 gap-sm">
+            <div class="rounded-DEFAULT bg-primary-tint p-sm">
+              <span class="block font-label text-label-sm text-secondary" data-design-text-token="label-sm">Total Income</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹12,000</span>
+            </div>
+            <div class="rounded-DEFAULT bg-warning-container p-sm">
+              <span class="block font-label text-label-sm text-warning-text" data-design-text-token="label-sm">Total Advance</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹15,000</span>
+            </div>
+            <div class="rounded-DEFAULT bg-error-container p-sm">
+              <span class="block font-label text-label-sm text-error-text" data-design-text-token="label-sm">EXCESS ADVANCE</span>
+              <span class="font-headline text-title-md text-error-text tabular-nums" data-design-text-token="title-md">₹3,000</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Card 3: Settled -->
+        <article data-crew-item data-name="suresh babu" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <a href="../crew-details/CrewDetails.html" class="flex items-center gap-md flex-1 min-w-0">
+              <img src="images/image_3.png" alt="Suresh Babu" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+              <div class="flex flex-col min-w-0">
+                <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Suresh Babu</h2>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">9989033445</span>
+              </div>
+            </a>
+            <div class="flex items-center gap-xs shrink-0">
+              <a href="../crew-details/CrewDetails.html" aria-label="Edit Suresh Babu" class="w-9 h-9 rounded-button bg-light-surface-subtle text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </a>
+              <a href="tel:9989033445" aria-label="Call Suresh Babu" class="w-9 h-9 rounded-button bg-primary-tint text-secondary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+              </a>
+              <a href="../crew-details/CrewDetails.html" aria-label="More actions for Suresh Babu" class="w-9 h-9 rounded-button bg-light-surface-subtle text-light-on-surface-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+              </a>
+            </div>
+          </div>
+          <a href="../crew-details/CrewDetails.html" class="grid grid-cols-3 gap-sm">
+            <div class="rounded-DEFAULT bg-primary-tint p-sm">
+              <span class="block font-label text-label-sm text-secondary" data-design-text-token="label-sm">Total Income</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8,000</span>
+            </div>
+            <div class="rounded-DEFAULT bg-warning-container p-sm">
+              <span class="block font-label text-label-sm text-warning-text" data-design-text-token="label-sm">Total Advance</span>
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8,000</span>
+            </div>
+            <div class="rounded-DEFAULT bg-success-container p-sm flex flex-col justify-center">
+              <span class="block font-label text-label-sm text-success-text" data-design-text-token="label-sm">Status</span>
+              <span class="font-headline text-label-lg text-success-text" data-design-text-token="label-lg">SETTLED</span>
+            </div>
+          </a>
+        </article>
+
+      </section>
+
+      <!-- Empty State -->
+      <section id="crewEmptyState" hidden class="bg-light-surface-card border border-light-outline-variant rounded-card p-2xl text-center flex flex-col items-center gap-md">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-tint text-secondary">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">group</span>
+        </span>
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">No Crew Members Added Yet</h2>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Action Bar (Above Bottom Nav) -->
+    <div class="fixed bottom-20 left-0 right-0 z-20 px-lg pointer-events-none">
+      <div class="max-w-3xl mx-auto grid grid-cols-2 gap-sm pointer-events-auto">
+        <button id="openAddCrewBtn" type="button" class="inline-flex items-center justify-center gap-xs min-h-12 px-md py-sm rounded-button bg-light-surface-card border border-secondary text-secondary shadow-md font-label hover:bg-primary-tint transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">ADD CREW</span>
+        </button>
+        <a href="../record-advance/RecordAdvanceForm.html" class="inline-flex items-center justify-center gap-xs min-h-12 px-md py-sm rounded-button bg-primary text-on-primary shadow-md font-label hover:bg-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">RECORD ADVANCE</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal: Add New Crew -->
+    <dialog id="addCrewModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-sm rounded-dialog bg-light-surface-card border border-light-outline-variant p-xl shadow-xl backdrop:bg-primary/40">
+      <header class="flex items-center justify-between mb-lg">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Add New Crew</h2>
+        <button type="button" id="closeAddCrewBtn" aria-label="Close dialog" class="w-9 h-9 rounded-button bg-light-surface-subtle text-light-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-md mb-xl">
+        <div class="flex flex-col items-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-primary-tint border border-light-outline-variant flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-[32px]" aria-hidden="true">person</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-button bg-light-surface-subtle text-primary font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Camera</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-button bg-light-surface-subtle text-primary font-label">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Gallery</span>
+            </button>
+          </div>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Full Name</span>
+          <input type="text" placeholder="Enter crew member name" class="w-full min-h-12 px-md rounded-input border border-light-outline-variant text-body-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile Number</span>
+          <input type="tel" inputmode="numeric" placeholder="10-digit mobile number" class="w-full min-h-12 px-md rounded-input border border-light-outline-variant text-body-md focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+      </div>
+      <footer class="grid grid-cols-2 gap-md">
+        <button type="button" id="cancelAddCrewBtn" class="min-h-11 rounded-button border border-light-outline-variant bg-light-surface-card text-light-on-surface font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">CANCEL</span>
+        </button>
+        <button type="button" id="saveAddCrewBtn" class="min-h-11 rounded-button bg-primary text-on-primary font-label">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">SAVE CREW</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-card border-t border-light-outline-variant">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-18 px-sm py-xs">
+        <a href="../dashboard/MainDashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+        </a>
+        <a href="../records/RecordsList.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Records</span>
+        </a>
+        <a href="CrewManagement.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-primary">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full bg-primary-tint text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+          </span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Crew</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('crewSearchInput');
+      var items = document.querySelectorAll('[data-crew-item]');
+      var empty = document.getElementById('crewEmptyState');
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var count = 0;
+        items.forEach(function (item) {
+          var match = !q || (item.getAttribute('data-name') || '').indexOf(q) !== -1;
+          item.hidden = !match;
+          if (match) count++;
+        });
+        empty.hidden = count > 0;
+      });
+
+      var modal = document.getElementById('addCrewModal');
+      document.getElementById('openAddCrewBtn').addEventListener('click', function () { modal.showModal(); });
+      document.getElementById('closeAddCrewBtn').addEventListener('click', function () { modal.close(); });
+      document.getElementById('cancelAddCrewBtn').addEventListener('click', function () { modal.close(); });
+      document.getElementById('saveAddCrewBtn').addEventListener('click', function () { modal.close(); });
+    })();
+  </script>
+
+
+</body></html>

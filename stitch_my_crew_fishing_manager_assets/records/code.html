@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CREW — Records</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0A3D62',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFE5FF',
+        'on-primary-container': '#001D34',
+        'primary-tint': '#E9F1FF',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D6E3FF',
+        'on-secondary-container': '#001B3D',
+        'light-blue': '#74B9FF',
+        'on-light-blue': '#001D35',
+        'light-blue-soft': '#E9F1FF',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'success-text': '#006E2D',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'warning-text': '#855300',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+        'error-text': '#BA1A1A',
+        'light-surface': '#F5F8FC',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-subtle': '#EDF1FA',
+        'light-on-surface': '#172B4D',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5EAF1',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'button': '12px',
+        'input': '12px',
+        'profile': '14px',
+        'card': '16px',
+        'dialog': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-surface text-light-on-surface font-body" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] max-w-3xl mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">RECORDS</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Manage Your Fishing Records</p>
+      </div>
+      <button id="focusSearchBtn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search records" class="inline-flex items-center justify-center w-11 h-11 rounded-button bg-light-surface-subtle border border-light-outline-variant text-primary hover:bg-primary-tint transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg pt-lg pb-36 flex flex-col gap-lg">
+
+      <!-- Two Compact Summary Cards -->
+      <section aria-label="Records Summary" class="grid grid-cols-2 gap-md">
+        <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-md shadow-sm flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-primary-tint text-secondary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOTAL RECORDS</span>
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">3</span>
+          </div>
+        </article>
+        <article class="bg-light-surface-card border border-light-outline-variant rounded-card p-md shadow-sm flex items-center gap-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-secondary-container text-secondary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOTAL CREW MEMBERS</span>
+            <span class="font-headline text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">8</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Search Input -->
+      <section aria-label="Search Records">
+        <label class="relative flex items-center">
+          <span class="sr-only">Search records</span>
+          <span class="absolute left-lg text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </span>
+          <input id="recordSearchInput" type="search" placeholder="Search records..." class="w-full min-h-[48px] pl-11 pr-lg py-md rounded-input bg-light-surface-card border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+      </section>
+
+      <!-- Record List -->
+      <section id="recordsListSection" aria-label="Saved Fishing Records" class="flex flex-col gap-md">
+        <!-- Record #001 -->
+        <a href="../record-details/RecordDetails.html" data-record-item data-search="record #001 12/12/2026" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md hover:border-light-blue active:scale-[0.99] transition-[transform,border-color] duration-state-change">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #001</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface-subtle font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">12/12/2026</span>
+            </div>
+            <div class="flex items-baseline gap-sm mt-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">FULL AMOUNT</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹50,000</span>
+            </div>
+            <div class="flex items-center gap-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">5 Crew Members</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant text-[24px]" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Record #002 -->
+        <a href="../record-details/RecordDetails.html" data-record-item data-search="record #002 08/12/2026" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md hover:border-light-blue active:scale-[0.99] transition-[transform,border-color] duration-state-change">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #002</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface-subtle font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">08/12/2026</span>
+            </div>
+            <div class="flex items-baseline gap-sm mt-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">FULL AMOUNT</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹62,000</span>
+            </div>
+            <div class="flex items-center gap-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">6 Crew Members</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant text-[24px]" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Record #003 -->
+        <a href="../record-details/RecordDetails.html" data-record-item data-search="record #003 03/12/2026" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-card border border-light-outline-variant rounded-card p-lg shadow-sm flex items-center justify-between gap-md hover:border-light-blue active:scale-[0.99] transition-[transform,border-color] duration-state-change">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-md text-secondary" data-design-text-token="mono-md">RECORD #003</span>
+              <span class="px-sm py-xs rounded-sm bg-light-surface-subtle font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">03/12/2026</span>
+            </div>
+            <div class="flex items-baseline gap-sm mt-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">FULL AMOUNT</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹38,000</span>
+            </div>
+            <div class="flex items-center gap-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">4 Crew Members</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-on-surface-variant text-[24px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Empty State (shown when search matches nothing) -->
+      <section id="recordsEmptyState" hidden class="bg-light-surface-card border border-light-outline-variant rounded-card p-2xl text-center flex flex-col items-center gap-md">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-tint text-secondary">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">assignment</span>
+        </span>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">No Records Yet</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Create your first fishing income record.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Prominent Fixed Bottom Action Button (Above Bottom Nav) -->
+    <div class="fixed bottom-20 left-0 right-0 z-20 px-lg pointer-events-none">
+      <div class="max-w-3xl mx-auto flex justify-end">
+        <a href="../new-record/NewRecordForm.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="pointer-events-auto inline-flex items-center justify-center gap-sm min-h-12 px-xl py-md rounded-button bg-secondary text-on-secondary shadow-lg font-label hover:bg-primary active:scale-[0.98] transition-[transform,background-color] duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">NEW RECORD</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-card border-t border-light-outline-variant">
+      <div class="max-w-3xl mx-auto grid grid-cols-4 h-18 px-sm py-xs">
+        <a href="../dashboard/MainDashboard.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+        </a>
+        <a href="RecordsList.html" aria-current="page" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-primary">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full bg-primary-tint text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">assignment</span>
+          </span>
+          <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Records</span>
+        </a>
+        <a href="../crew-management/CrewManagement.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Crew</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-xs py-xs rounded-button text-light-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="inline-flex items-center justify-center px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('recordSearchInput');
+      var focusBtn = document.getElementById('focusSearchBtn');
+      var items = document.querySelectorAll('[data-record-item]');
+      var emptyState = document.getElementById('recordsEmptyState');
+
+      focusBtn.addEventListener('click', function () {
+        searchInput.focus();
+      });
+
+      searchInput.addEventListener('input', function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        items.forEach(function (item) {
+          var hay = item.getAttribute('data-search') || '';
+          var match = !q || hay.indexOf(q) !== -1;
+          item.hidden = !match;
+          if (match) visible++;
+        });
+        emptyState.hidden = visible > 0;
+      });
+    })();
+  </script>
+
+
+</body></html>
