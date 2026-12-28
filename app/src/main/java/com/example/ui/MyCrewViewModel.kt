@@ -18,8 +18,10 @@ import com.example.data.local.RecordEntity
 import com.example.data.local.RecordStatus
 import com.example.domain.CrewFinancialSummary
 import com.example.domain.CrewIncomeHistoryItem
+import com.example.domain.DashboardReportType
 import com.example.domain.DashboardSummary
 import com.example.domain.FinancialCalculator
+import com.example.domain.RecordFormPrefill
 import com.example.domain.RecordWithAttendance
 import com.example.domain.parseDraftCrewIds
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -38,11 +40,22 @@ enum class MainTab {
     SETTINGS
 }
 
+enum class CrewSummaryListMode {
+    ALL_CREW,
+    WITH_ADVANCE
+}
+
 sealed class ActiveRoute {
     data object MainTabs : ActiveRoute()
-    data class RecordForm(val editingRecordId: Long? = null) : ActiveRoute()
+    data class RecordForm(
+        val editingRecordId: Long? = null,
+        val prefill: RecordFormPrefill? = null
+    ) : ActiveRoute()
+    data object RecordCalculator : ActiveRoute()
     data class RecordDetail(val recordId: Long) : ActiveRoute()
     data class CrewDetail(val crewId: Long) : ActiveRoute()
+    data class CrewSummaryList(val mode: CrewSummaryListMode) : ActiveRoute()
+    data class DashboardReport(val type: DashboardReportType) : ActiveRoute()
     data class AdvanceForm(val preselectedCrewId: Long? = null, val editingAdvanceId: Long? = null) : ActiveRoute()
 }
 
@@ -202,6 +215,10 @@ class MyCrewViewModel(private val repository: MyCrewRepository) : ViewModel() {
 
     fun emitInfo(text: String) {
         _messages.tryEmit(UiMessage.Info(text))
+    }
+
+    fun emitError(text: String) {
+        _messages.tryEmit(UiMessage.Error(text))
     }
 
     fun saveCrew(
@@ -440,6 +457,13 @@ class MyCrewViewModel(private val repository: MyCrewRepository) : ViewModel() {
     fun setAppLanguage(language: String) {
         viewModelScope.launch {
             repository.updateSettings { it.copy(appLanguage = language) }
+        }
+    }
+
+    fun setSahukariPercent(percent: Double) {
+        val clamped = percent.coerceIn(0.0, 100.0)
+        viewModelScope.launch {
+            repository.updateSettings { it.copy(sahukariPercent = clamped) }
         }
     }
 

@@ -67,6 +67,7 @@ import com.example.data.local.WordsLanguage
 import com.example.domain.DateUtils
 import com.example.domain.FinancialCalculator
 import com.example.domain.IndianCurrency
+import com.example.domain.RecordFormPrefill
 import com.example.ui.LocalBeepPlayer
 import com.example.ui.MyCrewUiState
 import com.example.ui.components.AddEditCrewDialog
@@ -77,6 +78,7 @@ import com.example.ui.components.StitchBackButton
 import com.example.ui.i18n.LocalAppStrings
 import com.example.ui.theme.MonoCodeStyle
 import com.example.ui.theme.MyCrewColors
+import java.util.Locale
 
 private enum class NumericFieldTarget {
     FULL, OWNER, EACH_CREW, SAVUKARI, REMAINING, EXPANSION
@@ -118,7 +120,9 @@ fun RecordFormScreen(
         onCreated: (Long) -> Unit,
         onDuplicate: (String) -> Unit
     ) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    prefill: RecordFormPrefill? = null,
+    onShowMessage: (String) -> Unit = {}
 ) {
     val s = LocalAppStrings.current
     val beep = LocalBeepPlayer.current
@@ -131,23 +135,36 @@ fun RecordFormScreen(
         uiState.initialCrewSelectionForRecord(editingRecordId)
     }
 
+    val activePrefill = if (existing == null) prefill else null
     val initDate = remember(existing) { existing?.record?.date.orEmpty() }
-    val initFull = remember(existing) { existing?.record?.fullAmount?.toString().orEmpty() }
-    val initOwner = remember(existing) { existing?.record?.ownerAmount?.toString().orEmpty() }
-    val initEach = remember(existing) { existing?.record?.eachCrewAmount?.toString().orEmpty() }
-    val initSavukari = remember(existing) { existing?.record?.savukariLabham?.toString().orEmpty() }
+    val initFull = remember(existing, activePrefill) {
+        existing?.record?.fullAmount?.toString() ?: activePrefill?.fullAmount?.toString().orEmpty()
+    }
+    val initOwner = remember(existing, activePrefill) {
+        existing?.record?.ownerAmount?.toString() ?: activePrefill?.ownerAmount?.toString().orEmpty()
+    }
+    val initEach = remember(existing, activePrefill) {
+        existing?.record?.eachCrewAmount?.toString() ?: activePrefill?.eachCrewAmount?.toString().orEmpty()
+    }
+    val initSavukari = remember(existing, activePrefill) {
+        existing?.record?.savukariLabham?.toString() ?: activePrefill?.savukariLabham?.toString().orEmpty()
+    }
     val initRemaining = remember(existing) { existing?.record?.remainingMigli?.toString().orEmpty() }
     val initExpansion = remember(existing) { existing?.record?.expansionKharchu?.toString().orEmpty() }
+    val initMaxCrewLimit = remember(existing, activePrefill) {
+        activePrefill?.totalCrewLimit?.takeIf { it > 0 }?.toString().orEmpty()
+    }
 
-    var dateText by remember(existing) { mutableStateOf(initDate) }
-    var fullAmountText by remember(existing) { mutableStateOf(initFull) }
-    var ownerAmountText by remember(existing) { mutableStateOf(initOwner) }
-    var eachCrewAmountText by remember(existing) { mutableStateOf(initEach) }
-    var savukariText by remember(existing) { mutableStateOf(initSavukari) }
-    var remainingText by remember(existing) { mutableStateOf(initRemaining) }
-    var expansionText by remember(existing) { mutableStateOf(initExpansion) }
+    var dateText by remember(existing, activePrefill) { mutableStateOf(initDate) }
+    var fullAmountText by remember(existing, activePrefill) { mutableStateOf(initFull) }
+    var ownerAmountText by remember(existing, activePrefill) { mutableStateOf(initOwner) }
+    var eachCrewAmountText by remember(existing, activePrefill) { mutableStateOf(initEach) }
+    var savukariText by remember(existing, activePrefill) { mutableStateOf(initSavukari) }
+    var remainingText by remember(existing, activePrefill) { mutableStateOf(initRemaining) }
+    var expansionText by remember(existing, activePrefill) { mutableStateOf(initExpansion) }
+    var maxCrewLimitText by remember(existing, activePrefill) { mutableStateOf(initMaxCrewLimit) }
 
-    val selectedCrewIds = remember(existing) { mutableStateListOf<Long>().apply { addAll(initialCrewIds) } }
+    val selectedCrewIds = remember(existing, activePrefill) { mutableStateListOf<Long>().apply { addAll(initialCrewIds) } }
 
     var dateError by remember { mutableStateOf<String?>(null) }
     var fullError by remember { mutableStateOf<String?>(null) }
@@ -167,13 +184,16 @@ fun RecordFormScreen(
         uiState.crew.filter { !it.isArchived || it.crewId in selectedSet }
     }
 
-    val hasUnsavedChanges = dateText != initDate ||
+    val maxCrewLimit: Int? = maxCrewLimitText.toIntOrNull()?.takeIf { it > 0 }
+    val hasUnsavedChanges = activePrefill != null ||
+        dateText != initDate ||
         fullAmountText != initFull ||
         ownerAmountText != initOwner ||
         eachCrewAmountText != initEach ||
         savukariText != initSavukari ||
         remainingText != initRemaining ||
         expansionText != initExpansion ||
+        maxCrewLimitText != initMaxCrewLimit ||
         selectedCrewIds.toList() != initialCrewIds
 
     fun attemptBack() {
@@ -202,6 +222,10 @@ fun RecordFormScreen(
         val savVal = savukariText.toLongOrNull()
         if (savVal == null) { savukariError = s.savukariLabhamReq; valid = false }
         if (selectedCrewIds.isEmpty()) { crewError = s.crewAttendanceSubtitle; valid = false }
+        if (maxCrewLimit != null && selectedCrewIds.size > maxCrewLimit) {
+            crewError = String.format(Locale.ENGLISH, s.crewLimitExcessBeforeSaveMsg, selectedCrewIds.size, maxCrewLimit)
+            valid = false
+        }
         if (!valid) return false
 
         beep()
@@ -502,6 +526,34 @@ fun RecordFormScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                                if (activePrefill != null || maxCrewLimitText.isNotBlank()) {
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    OutlinedTextField(
+                                        value = maxCrewLimitText,
+                                        onValueChange = { raw ->
+                                            maxCrewLimitText = DateUtils.sanitizeDigitsOnly(raw).take(4)
+                                            val newLimit = maxCrewLimitText.toIntOrNull()?.takeIf { it > 0 }
+                                            crewError = if (newLimit != null && selectedCrewIds.size > newLimit) {
+                                                String.format(Locale.ENGLISH, s.crewLimitExcessBeforeSaveMsg, selectedCrewIds.size, newLimit)
+                                            } else {
+                                                null
+                                            }
+                                        },
+                                        label = { Text(s.maxCrewLimitLabel) },
+                                        singleLine = true,
+                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = OutlinedTextFieldDefaults.colors(
+                                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                                            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                                            focusedBorderColor = MaterialTheme.colorScheme.secondary,
+                                            unfocusedBorderColor = semantics.cardBorder
+                                        ),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .testTag("record_field_max_crew_limit")
+                                    )
+                                }
                                 crewError?.let {
                                     Text(
                                         text = it,
@@ -543,9 +595,21 @@ fun RecordFormScreen(
                                                 serialNumber = serialNum,
                                                 onClick = {
                                                     beep()
-                                                    crewError = null
-                                                    if (isSelected) selectedCrewIds.remove(member.crewId)
-                                                    else selectedCrewIds.add(member.crewId)
+                                                    if (isSelected) {
+                                                        selectedCrewIds.remove(member.crewId)
+                                                        crewError = if (maxCrewLimit != null && selectedCrewIds.size > maxCrewLimit) {
+                                                            String.format(Locale.ENGLISH, s.crewLimitExcessBeforeSaveMsg, selectedCrewIds.size, maxCrewLimit)
+                                                        } else {
+                                                            null
+                                                        }
+                                                    } else if (maxCrewLimit != null && selectedCrewIds.size >= maxCrewLimit) {
+                                                        val msg = String.format(Locale.ENGLISH, s.crewLimitExceededMsg, maxCrewLimit)
+                                                        crewError = msg
+                                                        onShowMessage(msg)
+                                                    } else {
+                                                        selectedCrewIds.add(member.crewId)
+                                                        crewError = null
+                                                    }
                                                 },
                                                 modifier = Modifier.weight(1f)
                                             )
@@ -618,8 +682,16 @@ fun RecordFormScreen(
                 beep()
                 onAddCrew(crewId, fullName, mobileNumber, photoPath, { newId ->
                     showAddCrewDialog = false
-                    if (newId !in selectedCrewIds) selectedCrewIds.add(newId)
-                    crewError = null
+                    if (newId !in selectedCrewIds) {
+                        if (maxCrewLimit != null && selectedCrewIds.size >= maxCrewLimit) {
+                            val msg = String.format(Locale.ENGLISH, s.crewLimitExceededMsg, maxCrewLimit)
+                            crewError = msg
+                            onShowMessage(msg)
+                        } else {
+                            selectedCrewIds.add(newId)
+                            crewError = null
+                        }
+                    }
                 }, onDuplicate)
             },
             onDismiss = { showAddCrewDialog = false }
@@ -638,7 +710,7 @@ fun RecordFormScreen(
                     onClick = {
                         beep()
                         dateText = ""; fullAmountText = ""; ownerAmountText = ""; eachCrewAmountText = ""
-                        savukariText = ""; remainingText = ""; expansionText = ""
+                        savukariText = ""; remainingText = ""; expansionText = ""; maxCrewLimitText = ""
                         selectedCrewIds.clear()
                         dateError = null; fullError = null; ownerError = null; eachError = null; savukariError = null; crewError = null
                         showClearConfirm = false

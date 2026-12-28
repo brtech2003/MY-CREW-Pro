@@ -63,8 +63,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.MyCrewRepository
+import com.example.data.local.CrewEntity
 import com.example.data.local.MyCrewDatabase
 import com.example.ui.ActiveRoute
+import com.example.ui.CrewSummaryListMode
 import com.example.ui.LocalBeepPlayer
 import com.example.ui.MainTab
 import com.example.ui.MyCrewViewModel
@@ -77,7 +79,10 @@ import com.example.ui.i18n.appStringsFor
 import com.example.ui.screens.AdvanceFormScreen
 import com.example.ui.screens.CrewDetailScreen
 import com.example.ui.screens.CrewManagementScreen
+import com.example.ui.screens.CrewSummaryListScreen
+import com.example.ui.screens.DashboardReportScreen
 import com.example.ui.screens.DashboardScreen
+import com.example.ui.screens.RecordCalculatorScreen
 import com.example.ui.screens.RecordDetailScreen
 import com.example.ui.screens.RecordFormScreen
 import com.example.ui.screens.RecordsScreen
@@ -158,6 +163,7 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
     val snackbarHostState = remember { SnackbarHostState() }
     var lastMessageIsError by remember { mutableStateOf(false) }
     var showQuickAddCrewDialog by remember { mutableStateOf(false) }
+    var editingCrewFromSummary by remember { mutableStateOf<CrewEntity?>(null) }
     var showExitDialog by remember { mutableStateOf(false) }
     var lastBackPressTime by remember { mutableLongStateOf(0L) }
 
@@ -349,11 +355,13 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                                                 onNewRecord = { viewModel.openRoute(ActiveRoute.RecordForm()) },
                                                 onRecordAdvance = { viewModel.openRoute(ActiveRoute.AdvanceForm()) },
                                                 onAddCrew = { showQuickAddCrewDialog = true },
-                                                onOpenRecords = { viewModel.selectTab(MainTab.RECORDS) }
+                                                onOpenRecords = { viewModel.selectTab(MainTab.RECORDS) },
+                                                onOpenReport = { type -> viewModel.openRoute(ActiveRoute.DashboardReport(type)) }
                                             )
                                             MainTab.RECORDS -> RecordsScreen(
                                                 uiState = uiState,
                                                 onNewRecord = { viewModel.openRoute(ActiveRoute.RecordForm()) },
+                                                onOpenCalculator = { viewModel.openRoute(ActiveRoute.RecordCalculator) },
                                                 onOpenRecordDetail = { id -> viewModel.openRoute(ActiveRoute.RecordDetail(id)) },
                                                 onResumeDraft = { id -> viewModel.openRoute(ActiveRoute.RecordForm(id)) }
                                             )
@@ -372,6 +380,12 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                                                 onOpenCrewDetail = { id -> viewModel.openRoute(ActiveRoute.CrewDetail(id)) },
                                                 onRecordAdvance = { crewId ->
                                                     viewModel.openRoute(ActiveRoute.AdvanceForm(preselectedCrewId = crewId))
+                                                },
+                                                onOpenAllCrewList = {
+                                                    viewModel.openRoute(ActiveRoute.CrewSummaryList(CrewSummaryListMode.ALL_CREW))
+                                                },
+                                                onOpenAdvanceCrewList = {
+                                                    viewModel.openRoute(ActiveRoute.CrewSummaryList(CrewSummaryListMode.WITH_ADVANCE))
                                                 }
                                             )
                                             MainTab.SETTINGS -> SettingsScreen(
@@ -379,6 +393,7 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                                                 onInWordsToggle = viewModel::setInWordsEnabled,
                                                 onLanguageChange = viewModel::setInWordsLanguage,
                                                 onOwnerSahukariToggle = viewModel::setOwnerSahukariEnabled,
+                                                onSahukariPercentSave = viewModel::setSahukariPercent,
                                                 onMicToggle = viewModel::setMicrophoneEnabled,
                                                 onBeepToggle = { enabled ->
                                                     soundManager.isEnabled = enabled
@@ -401,6 +416,7 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                             RecordFormScreen(
                                 uiState = uiState,
                                 editingRecordId = route.editingRecordId,
+                                prefill = route.prefill,
                                 isSaving = isSaving,
                                 onSaveFinal = { editingId, date, full, owner, each, sav, rem, exp, crewIds ->
                                     viewModel.saveFinalRecord(
@@ -418,6 +434,22 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                                 },
                                 onAddCrew = { crewId, name, mobile, photo, onCreated, onDup ->
                                     viewModel.saveCrew(crewId, name, mobile, photo, onCreated, onDup)
+                                },
+                                onShowMessage = viewModel::emitError,
+                                onNavigateBack = { viewModel.navigateBackToTabs(MainTab.RECORDS) }
+                            )
+                        }
+
+                        is ActiveRoute.RecordCalculator -> Box(modifier = Modifier.padding(innerPadding)) {
+                            RecordCalculatorScreen(
+                                savedSahukariPercent = uiState.settings.sahukariPercent,
+                                onConvertToRecord = { prefill ->
+                                    viewModel.openRoute(
+                                        ActiveRoute.RecordForm(
+                                            editingRecordId = null,
+                                            prefill = prefill
+                                        )
+                                    )
                                 },
                                 onNavigateBack = { viewModel.navigateBackToTabs(MainTab.RECORDS) }
                             )
@@ -465,6 +497,27 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                             )
                         }
 
+                        is ActiveRoute.CrewSummaryList -> Box(modifier = Modifier.padding(innerPadding)) {
+                            CrewSummaryListScreen(
+                                uiState = uiState,
+                                mode = route.mode,
+                                onEditCrew = { crewId ->
+                                    editingCrewFromSummary = uiState.crew.firstOrNull { it.crewId == crewId }
+                                },
+                                onOpenCrewDetail = { crewId -> viewModel.openRoute(ActiveRoute.CrewDetail(crewId)) },
+                                onShowMessage = viewModel::emitError,
+                                onNavigateBack = { viewModel.navigateBackToTabs(MainTab.CREW) }
+                            )
+                        }
+
+                        is ActiveRoute.DashboardReport -> Box(modifier = Modifier.padding(innerPadding)) {
+                            DashboardReportScreen(
+                                uiState = uiState,
+                                reportType = route.type,
+                                onNavigateBack = { viewModel.navigateBackToTabs(MainTab.DASHBOARD) }
+                            )
+                        }
+
                         is ActiveRoute.AdvanceForm -> Box(modifier = Modifier.padding(innerPadding)) {
                             AdvanceFormScreen(
                                 uiState = uiState,
@@ -508,6 +561,24 @@ fun MyCrewApp(viewModel: MyCrewViewModel) {
                     )
                 },
                 onDismiss = { showQuickAddCrewDialog = false }
+            )
+        }
+
+        editingCrewFromSummary?.let { targetCrew ->
+            AddEditCrewDialog(
+                existingCrew = targetCrew,
+                isSaving = isSaving,
+                onSave = { crewId, fullName, mobile, photo, onDuplicate ->
+                    viewModel.saveCrew(
+                        crewId = crewId,
+                        fullName = fullName,
+                        mobileNumber = mobile,
+                        photoPath = photo,
+                        onSuccess = { editingCrewFromSummary = null },
+                        onDuplicate = onDuplicate
+                    )
+                },
+                onDismiss = { editingCrewFromSummary = null }
             )
         }
 

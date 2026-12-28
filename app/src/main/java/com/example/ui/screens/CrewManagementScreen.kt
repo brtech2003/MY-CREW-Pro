@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -96,6 +97,8 @@ fun CrewManagementScreen(
     onArchiveCrew: (Long, Boolean) -> Unit,
     onOpenCrewDetail: (Long) -> Unit,
     onRecordAdvance: (Long?) -> Unit,
+    onOpenAllCrewList: () -> Unit = {},
+    onOpenAdvanceCrewList: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -173,6 +176,8 @@ fun CrewManagementScreen(
                         icon = Icons.Filled.Groups,
                         iconTint = semantics.infoIconTint,
                         iconContainer = semantics.infoContainer,
+                        onClick = { beep(); onOpenAllCrewList() },
+                        testTag = "crew_summary_total_crew_card",
                         modifier = Modifier.weight(1f)
                     )
                     CrewHeaderStatCard(
@@ -181,6 +186,8 @@ fun CrewManagementScreen(
                         icon = Icons.Outlined.Payments,
                         iconTint = semantics.warning,
                         iconContainer = semantics.warningContainer,
+                        onClick = { beep(); onOpenAdvanceCrewList() },
+                        testTag = "crew_summary_total_advance_card",
                         modifier = Modifier.weight(1f)
                     )
                 }
@@ -469,11 +476,15 @@ private fun CrewHeaderStatCard(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     iconTint: Color,
     iconContainer: Color,
+    onClick: () -> Unit,
+    testTag: String,
     modifier: Modifier = Modifier
 ) {
     val semantics = MyCrewColors.semantic
     Surface(
-        modifier = modifier,
+        modifier = modifier
+            .clickable(onClick = onClick)
+            .testTag(testTag),
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, semantics.cardBorder),
@@ -552,12 +563,44 @@ private fun CrewProfileCard(
             ) {
                 CrewAvatar(fullName = crew.fullName, photoPath = crew.profilePhoto, size = 48.dp)
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = crew.fullName,
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                            color = semantics.danger,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .weight(1f, fill = false)
+                                .testTag("crew_name_${crew.crewId}")
+                        )
+                        // PRD §5.4: Clear green check mark ONLY when remaining payable == 0 after actual full settlement payment (not advance alone)
+                        if (summary.remainingPayable == 0L && summary.totalPaid > 0L) {
+                            Icon(
+                                imageVector = Icons.Filled.CheckCircle,
+                                contentDescription = s.statusFullyPaid,
+                                tint = semantics.success,
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .testTag("crew_fully_paid_check_${crew.crewId}")
+                            )
+                        }
+                    }
+                    // PRD §5.3: Show trip count on EVERY crew profile card
                     Text(
-                        text = crew.fullName,
-                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onSurface,
+                        text = "${summary.attendanceCount} ${s.tripsUpperLabel}",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.3.sp,
+                            fontFeatureSettings = "tnum"
+                        ),
+                        color = MaterialTheme.colorScheme.secondary,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.testTag("crew_trip_count_${crew.crewId}")
                     )
                     if (!crew.mobileNumber.isNullOrBlank()) {
                         Text(

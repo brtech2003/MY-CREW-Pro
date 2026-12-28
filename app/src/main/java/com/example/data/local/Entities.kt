@@ -187,5 +187,7 @@ data class AppSettingsEntity(
     @ColumnInfo(name = "beep_sound_enabled")
     val beepSoundEnabled: Boolean = true,
     @ColumnInfo(name = "app_language")
-    val appLanguage: String = WordsLanguage.ENGLISH
+    val appLanguage: String = WordsLanguage.ENGLISH,
+    @ColumnInfo(name = "sahukari_percent")
+    val sahukariPercent: Double = 10.0
 )

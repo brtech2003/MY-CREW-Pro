@@ -27,12 +27,17 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -41,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +58,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.local.RecordStatus
 import com.example.data.local.WordsLanguage
 import com.example.domain.IndianCurrency
+import com.example.domain.RecordCalculator
+import com.example.domain.RecordSortOption
 import com.example.domain.RecordWithAttendance
 import com.example.ui.LocalBeepPlayer
 import com.example.ui.MyCrewUiState
@@ -65,6 +73,7 @@ import com.example.ui.theme.MyCrewColors
 fun RecordsScreen(
     uiState: MyCrewUiState,
     onNewRecord: () -> Unit,
+    onOpenCalculator: () -> Unit,
     onOpenRecordDetail: (Long) -> Unit,
     onResumeDraft: (Long) -> Unit,
     modifier: Modifier = Modifier
@@ -76,7 +85,18 @@ fun RecordsScreen(
     val semantics = MyCrewColors.semantic
 
     var searchQuery by remember { mutableStateOf("") }
+    var sortOptionName by rememberSaveable { mutableStateOf(RecordSortOption.LATEST_CREATED.name) }
+    val sortOption = runCatching { RecordSortOption.valueOf(sortOptionName) }
+        .getOrDefault(RecordSortOption.LATEST_CREATED)
+    var sortMenuExpanded by remember { mutableStateOf(false) }
     val normalizedQuery = searchQuery.trim().lowercase()
+
+    fun sortLabel(option: RecordSortOption): String = when (option) {
+        RecordSortOption.SERIAL_ASC -> s.sortSerialAsc
+        RecordSortOption.LATEST_CREATED -> s.sortLatestCreated
+        RecordSortOption.HIGH_AMOUNT -> s.sortHighAmount
+        RecordSortOption.LOW_AMOUNT -> s.sortLowAmount
+    }
 
     val filteredDrafts = remember(drafts, normalizedQuery) {
         if (normalizedQuery.isEmpty()) drafts
@@ -87,8 +107,8 @@ fun RecordsScreen(
         }
     }
 
-    val filteredSaved = remember(saved, normalizedQuery) {
-        if (normalizedQuery.isEmpty()) saved
+    val filteredSaved = remember(saved, normalizedQuery, sortOption) {
+        val searched = if (normalizedQuery.isEmpty()) saved
         else saved.filter { item ->
             item.record.recordNumber.toString().contains(normalizedQuery) ||
                 item.record.recordNumber.toString().padStart(3, '0').contains(normalizedQuery) ||
@@ -96,6 +116,7 @@ fun RecordsScreen(
                 item.record.fullAmount.toString().contains(normalizedQuery) ||
                 IndianCurrency.formatRupees(item.record.fullAmount).lowercase().contains(normalizedQuery)
         }
+        RecordCalculator.sortRecords(searched, sortOption)
     }
 
     Box(
@@ -157,53 +178,148 @@ fun RecordsScreen(
                 }
             }
 
-            // Clean Stitch Search Box (client-side UI filter only)
+            // Top Record Calculator button (v1.2 PRD §3.1)
             item {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = {
-                        Text(
-                            text = if (s.languageCode == WordsLanguage.TELUGU) {
-                                "రికార్డులను వెతకండి..."
-                            } else {
-                                "Search records..."
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Filled.Search,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    trailingIcon = {
-                        if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
-                                Icon(
-                                    imageVector = Icons.Filled.Close,
-                                    contentDescription = "Clear search",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    },
-                    singleLine = true,
+                OutlinedButton(
+                    onClick = { beep(); onOpenCalculator() },
                     shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.surface,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                        focusedBorderColor = MaterialTheme.colorScheme.secondary,
-                        unfocusedBorderColor = semantics.cardBorder
+                    border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.secondary),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = semantics.primaryTint,
+                        contentColor = MaterialTheme.colorScheme.primary
                     ),
                     modifier = Modifier
                         .fillMaxWidth()
                         .widthIn(max = 840.dp)
-                        .testTag("records_search_input")
-                )
+                        .heightIn(min = 48.dp)
+                        .testTag("records_calculator_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Calculate,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = s.recordCalculator,
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+                    )
+                }
+            }
+
+            // Search Box + SORT BY control (v1.2 PRD §4)
+            item {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .widthIn(max = 840.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = {
+                            Text(
+                                text = if (s.languageCode == WordsLanguage.TELUGU) {
+                                    "రికార్డులను వెతకండి..."
+                                } else {
+                                    "Search records..."
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        },
+                        trailingIcon = {
+                            if (searchQuery.isNotEmpty()) {
+                                IconButton(onClick = { searchQuery = "" }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Close,
+                                        contentDescription = "Clear search",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surface,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surface,
+                            focusedBorderColor = MaterialTheme.colorScheme.secondary,
+                            unfocusedBorderColor = semantics.cardBorder
+                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("records_search_input")
+                    )
+
+                    Box {
+                        OutlinedButton(
+                            onClick = { beep(); sortMenuExpanded = true },
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, semantics.cardBorder),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                contentColor = MaterialTheme.colorScheme.primary
+                            ),
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 14.dp),
+                            modifier = Modifier
+                                .heightIn(min = 54.dp)
+                                .testTag("records_sort_button")
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.Sort,
+                                contentDescription = s.sortByLabel,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = s.sortByLabel,
+                                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
+                                maxLines = 1
+                            )
+                        }
+                        DropdownMenu(
+                            expanded = sortMenuExpanded,
+                            onDismissRequest = { sortMenuExpanded = false }
+                        ) {
+                            listOf(
+                                RecordSortOption.SERIAL_ASC,
+                                RecordSortOption.LATEST_CREATED,
+                                RecordSortOption.HIGH_AMOUNT,
+                                RecordSortOption.LOW_AMOUNT
+                            ).forEach { opt ->
+                                val isSelected = sortOption == opt
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = sortLabel(opt),
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                        )
+                                    },
+                                    onClick = {
+                                        beep()
+                                        sortOptionName = opt.name
+                                        sortMenuExpanded = false
+                                    },
+                                    modifier = Modifier.testTag("records_sort_${opt.name.lowercase()}")
+                                )
+                            }
+                        }
+                    }
+                }
             }
 
             // Drafts Section (preserved from v1.1)

@@ -11,7 +11,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import com.example.R
 
 /**
- * Plays a crisp, clear, normalized 140 ms notification beep (res/raw/app_beep.wav)
+ * Plays a crisp, clear, normalized 115 ms scanner-style beep (res/raw/app_beep.wav)
  * using Android's notification stream so it is clearly audible in normal surroundings
  * while respecting silent mode, vibrate mode, Do Not Disturb, user volume settings,
  * and the persisted BEEP SOUND ON/OFF preference.
@@ -145,7 +145,7 @@ class SoundManager(context: Context) {
     companion object {
         private const val MIN_REPEAT_INTERVAL_MS = 90L
         private const val FALLBACK_TONE_VOLUME = 85
-        private const val FALLBACK_TONE_DURATION_MS = 140
+        private const val FALLBACK_TONE_DURATION_MS = 115
     }
 }
 

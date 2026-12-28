@@ -95,6 +95,7 @@ fun SettingsScreen(
     onMicToggle: (Boolean) -> Unit,
     onBeepToggle: (Boolean) -> Unit,
     onAppLanguageChange: (String) -> Unit,
+    onSahukariPercentSave: (Double) -> Unit,
     onClearAllData: (pin: String, onResult: (Boolean) -> Unit) -> Unit,
     onChangePin: (currentPin: String, newPin: String, onResult: (Boolean) -> Unit) -> Unit,
     onExportBackup: (Uri) -> Unit,
@@ -111,6 +112,11 @@ fun SettingsScreen(
     var appLangExpanded by remember { mutableStateOf(false) }
     var showClearDialog by remember { mutableStateOf(false) }
     var showChangePinDialog by remember { mutableStateOf(false) }
+    var percentInput by remember(settings.sahukariPercent) {
+        mutableStateOf(com.example.domain.RecordCalculator.formatPercent(settings.sahukariPercent).removeSuffix("%"))
+    }
+    var percentError by remember { mutableStateOf<String?>(null) }
+    var percentSavedBanner by remember { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")
@@ -175,6 +181,94 @@ fun SettingsScreen(
                     onCheckedChange = { beep(); onOwnerSahukariToggle(it) },
                     testTag = "setting_owner_sahukari_switch"
                 )
+                HorizontalDivider(color = semantics.cardBorder)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        StitchIconTile(
+                            icon = Icons.Outlined.AccountBalanceWallet,
+                            tint = MaterialTheme.colorScheme.secondary,
+                            containerColor = semantics.primaryTint,
+                            size = 40.dp,
+                            iconSize = 20.dp,
+                            cornerRadius = 10.dp
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "${s.sahukariPercentSettingTitle.uppercase()} (${com.example.domain.RecordCalculator.formatPercent(settings.sahukariPercent)})",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = s.sahukariPercentSettingSubtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.Top
+                    ) {
+                        OutlinedTextField(
+                            value = percentInput,
+                            onValueChange = { raw ->
+                                val filtered = buildString {
+                                    var dotSeen = false
+                                    for (ch in raw) {
+                                        if (ch.isDigit()) append(ch)
+                                        else if (ch == '.' && !dotSeen) {
+                                            append(ch); dotSeen = true
+                                        }
+                                    }
+                                }.take(6)
+                                percentInput = filtered
+                                percentError = null
+                                percentSavedBanner = false
+                            },
+                            suffix = { Text("%", fontWeight = FontWeight.Bold) },
+                            singleLine = true,
+                            isError = percentError != null,
+                            supportingText = when {
+                                percentError != null -> ({ Text(percentError!!) })
+                                percentSavedBanner -> ({ Text(s.sahukariPercentSavedMsg, color = semantics.success) })
+                                else -> null
+                            },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = MaterialTheme.colorScheme.secondary,
+                                unfocusedBorderColor = semantics.cardBorder
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("setting_sahukari_percent_input")
+                        )
+                        Button(
+                            onClick = {
+                                val parsed = com.example.domain.RecordCalculator.parsePercent(percentInput)
+                                if (parsed == null) {
+                                    percentError = s.sahukariPercentInvalid
+                                    percentSavedBanner = false
+                                } else {
+                                    beep()
+                                    percentError = null
+                                    percentSavedBanner = true
+                                    onSahukariPercentSave(parsed)
+                                }
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .heightIn(min = 56.dp)
+                                .testTag("setting_sahukari_percent_save")
+                        ) {
+                            Text(s.sahukariPercentSave)
+                        }
+                    }
+                }
             }
         }
 

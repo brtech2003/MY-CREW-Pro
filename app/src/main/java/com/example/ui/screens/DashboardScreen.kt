@@ -3,6 +3,7 @@ package com.example.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -22,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
@@ -57,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.local.WordsLanguage
+import com.example.domain.DashboardReportType
 import com.example.domain.IndianCurrency
 import com.example.ui.LocalBeepPlayer
 import com.example.ui.MyCrewUiState
@@ -77,7 +80,8 @@ private data class SummaryMetric(
     val icon: ImageVector,
     val iconTint: Color,
     val iconContainer: Color,
-    val isHighlighted: Boolean = false
+    val isHighlighted: Boolean = false,
+    val reportType: DashboardReportType? = null
 )
 
 @Composable
@@ -87,6 +91,7 @@ fun DashboardScreen(
     onRecordAdvance: () -> Unit,
     onAddCrew: () -> Unit,
     onOpenRecords: () -> Unit,
+    onOpenReport: (DashboardReportType) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val dash = uiState.dashboard
@@ -106,7 +111,8 @@ fun DashboardScreen(
                 amountForWords = dash.ownerAmountTotal,
                 icon = Icons.Outlined.AccountBalanceWallet,
                 iconTint = semantics.infoIconTint,
-                iconContainer = semantics.infoContainer
+                iconContainer = semantics.infoContainer,
+                reportType = DashboardReportType.OWNER_AMOUNT
             )
         )
         add(
@@ -117,7 +123,8 @@ fun DashboardScreen(
                 amountForWords = dash.eachCrewAmountTotal,
                 icon = Icons.Filled.Groups,
                 iconTint = semantics.infoIconTint,
-                iconContainer = semantics.infoContainer
+                iconContainer = semantics.infoContainer,
+                reportType = DashboardReportType.TOTAL_CREW_INCOME
             )
         )
         add(
@@ -128,7 +135,8 @@ fun DashboardScreen(
                 amountForWords = dash.savukariLabhamTotal,
                 icon = Icons.Outlined.TrendingUp,
                 iconTint = semantics.success,
-                iconContainer = semantics.successContainer
+                iconContainer = semantics.successContainer,
+                reportType = DashboardReportType.SAHUKARI_LABHAM
             )
         )
         add(
@@ -139,7 +147,8 @@ fun DashboardScreen(
                 amountForWords = dash.remainingMigliTotal,
                 icon = Icons.Outlined.Savings,
                 iconTint = semantics.success,
-                iconContainer = semantics.successContainer
+                iconContainer = semantics.successContainer,
+                reportType = DashboardReportType.REMAINING_MIGLI
             )
         )
         add(
@@ -180,20 +189,7 @@ fun DashboardScreen(
                 iconContainer = semantics.dangerContainer
             )
         )
-        if (settings.ownerSahukariTotalEnabled) {
-            add(
-                SummaryMetric(
-                    key = "owner_sahukari_total",
-                    title = s.ownerSahukariTotal,
-                    valueText = IndianCurrency.formatRupees(dash.ownerPlusSahukariTotal),
-                    amountForWords = dash.ownerPlusSahukariTotal,
-                    icon = Icons.Filled.AccountBalanceWallet,
-                    iconTint = semantics.warning,
-                    iconContainer = semantics.warningContainer,
-                    isHighlighted = true
-                )
-            )
-        }
+        // Highlighted Owner + Sahukari card rendered full-width below grid for large-value responsiveness
     }
 
     BoxWithConstraints(
@@ -501,11 +497,41 @@ fun DashboardScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     rowItems.forEach { metric ->
-                        DashboardMetricCard(metric, showWords, lang, Modifier.weight(1f))
+                        DashboardMetricCard(
+                            metric = metric,
+                            showWords = showWords,
+                            language = lang,
+                            onClick = metric.reportType?.let { rt -> { beep(); onOpenReport(rt) } },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                     repeat(columns - rowItems.size) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
+                }
+            }
+
+            // Responsive full-width Owner + Sahukari Labham card (PRD §7.1 — zero overflow on large currency values)
+            if (settings.ownerSahukariTotalEnabled) {
+                item {
+                    DashboardMetricCard(
+                        metric = SummaryMetric(
+                            key = "owner_sahukari_total",
+                            title = s.ownerSahukariTotal,
+                            valueText = IndianCurrency.formatRupees(dash.ownerPlusSahukariTotal),
+                            amountForWords = dash.ownerPlusSahukariTotal,
+                            icon = Icons.Filled.AccountBalanceWallet,
+                            iconTint = semantics.warning,
+                            iconContainer = semantics.warningContainer,
+                            isHighlighted = true
+                        ),
+                        showWords = showWords,
+                        language = lang,
+                        onClick = null,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 900.dp)
+                    )
                 }
             }
 
@@ -519,8 +545,10 @@ private fun DashboardMetricCard(
     metric: SummaryMetric,
     showWords: Boolean,
     language: String,
+    onClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
+    val s = LocalAppStrings.current
     val semantics = MyCrewColors.semantic
     val borderColor = if (metric.isHighlighted) {
         semantics.accentGold.copy(alpha = 0.65f)
@@ -536,6 +564,7 @@ private fun DashboardMetricCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .testTag("dashboard_card_${metric.key}"),
         shape = RoundedCornerShape(16.dp),
         color = surfaceColor,
@@ -545,8 +574,8 @@ private fun DashboardMetricCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(horizontal = if (metric.isHighlighted) 16.dp else 14.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(if (metric.isHighlighted) 8.dp else 10.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -556,8 +585,8 @@ private fun DashboardMetricCard(
                     icon = metric.icon,
                     tint = metric.iconTint,
                     containerColor = metric.iconContainer,
-                    size = 36.dp,
-                    iconSize = 18.dp,
+                    size = if (metric.isHighlighted) 40.dp else 36.dp,
+                    iconSize = if (metric.isHighlighted) 20.dp else 18.dp,
                     cornerRadius = 10.dp
                 )
                 Text(
@@ -572,16 +601,25 @@ private fun DashboardMetricCard(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
+                if (onClick != null) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = s.viewReportHint,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
             }
             Text(
                 text = metric.valueText,
                 style = MaterialTheme.typography.headlineSmall.copy(
-                    fontSize = 20.sp,
+                    fontSize = if (metric.isHighlighted) 24.sp else 19.sp,
+                    lineHeight = if (metric.isHighlighted) 30.sp else 24.sp,
                     fontWeight = FontWeight.ExtraBold,
                     fontFeatureSettings = "tnum"
                 ),
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("dashboard_value_${metric.key}")
             )

@@ -26,11 +26,12 @@ data class BackupBundle(
     val payments: List<CrewPaymentTransactionEntity>,
     val settings: AppSettingsEntity,
     val hadBeepSetting: Boolean,
-    val hadAppLanguageSetting: Boolean
+    val hadAppLanguageSetting: Boolean,
+    val hadSahukariPercentSetting: Boolean = false
 )
 
 object BackupCodec {
-    private const val BACKUP_VERSION = 2
+    private const val BACKUP_VERSION = 3
 
     /**
      * Generates export filename matching PRD v1.1 §11.1:
@@ -149,6 +150,7 @@ object BackupCodec {
                 put("clearDataPinHash", settings.clearDataPinHash ?: JSONObject.NULL)
                 put("beepSoundEnabled", settings.beepSoundEnabled)
                 put("appLanguage", settings.appLanguage)
+                put("sahukariPercent", settings.sahukariPercent)
             })
         }
         return root.toString(2)
@@ -260,6 +262,7 @@ object BackupCodec {
         val sObj = root.optJSONObject("settings")
         val hadBeep = sObj != null && sObj.has("beepSoundEnabled")
         val hadAppLang = sObj != null && sObj.has("appLanguage")
+        val hadSahukariPct = sObj != null && sObj.has("sahukariPercent") && !sObj.isNull("sahukariPercent")
         val settings = if (sObj != null) {
             AppSettingsEntity(
                 id = 1,
@@ -269,7 +272,12 @@ object BackupCodec {
                 microphoneEnabled = sObj.optBoolean("microphoneEnabled", true),
                 clearDataPinHash = sObj.optStringOrNull("clearDataPinHash"),
                 beepSoundEnabled = sObj.optBoolean("beepSoundEnabled", true),
-                appLanguage = sObj.optString("appLanguage", WordsLanguage.ENGLISH)
+                appLanguage = sObj.optString("appLanguage", WordsLanguage.ENGLISH),
+                sahukariPercent = if (hadSahukariPct) {
+                    sObj.optDouble("sahukariPercent", 10.0).takeIf { !it.isNaN() }?.coerceIn(0.0, 100.0) ?: 10.0
+                } else {
+                    10.0
+                }
             )
         } else {
             AppSettingsEntity()
@@ -283,7 +291,8 @@ object BackupCodec {
             payments = payments,
             settings = settings,
             hadBeepSetting = hadBeep,
-            hadAppLanguageSetting = hadAppLang
+            hadAppLanguageSetting = hadAppLang,
+            hadSahukariPercentSetting = hadSahukariPct
         )
     }
 

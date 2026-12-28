@@ -1,0 +1,1003 @@
+MY CREW VERSION 1.2
+MASTER FEATURE UPDATE, UI ENHANCEMENT & BUG-FIX PRD
+Project: MY CREW
+Developer: BR FISHING TECH
+Contact: 9040721920
+Update Version: 1.2
+Development Type: Existing Application Enhancement
+
+1. PROJECT OBJECTIVE
+Upgrade the existing MY CREW application to Version 1.2 by implementing only the features, improvements, and fixes explicitly described in this document.
+
+The objective is to improve:
+
+Record calculation and record entry.
+Record searching and sorting.
+Crew management and financial visibility.
+Crew attendance and payment status visibility.
+Contact selection when adding crew members.
+Dashboard financial reports and record-wise breakdowns.
+System-native voice input.
+Beep sound.
+Splash screen underwater ambience.
+The existing MY CREW application is already developed and contains previously implemented and tested functionality.
+
+This is an enhancement of the existing application, NOT a new application development project.
+
+The current source project must remain the primary source of truth.
+
+2. MOST IMPORTANT RULE — PROTECT EXISTING WORKING FEATURES
+Before making any changes, inspect the complete existing project.
+
+Create a backup of the current working source code.
+
+Do not rebuild the application from scratch.
+
+Do not replace the existing application architecture.
+
+Do not remove, rewrite, rename, or unnecessarily refactor existing working modules.
+
+Existing functionality that must be preserved
+All existing record creation, editing, viewing, and deletion.
+All existing financial calculations.
+Existing crew management.
+Existing crew attendance functionality.
+Existing advances.
+Existing payment settlement and transaction history.
+Existing database and data relationships.
+Existing offline storage and functionality.
+Existing English and Telugu language support.
+Existing microphone permissions.
+Existing camera and gallery functionality.
+Existing profile photo storage.
+Existing beep ON/OFF setting.
+Existing backup and restore.
+Existing JSON import/export compatibility.
+Existing Android back button behavior.
+Existing navigation and screen structure.
+Existing application branding and UI design.
+Existing splash screen branding.
+All other previously implemented features.
+Only make the changes explicitly requested in this PRD.
+
+Do not introduce unrelated improvements.
+
+If an existing module must be modified to support a new feature, make the smallest possible change and preserve its original behavior.
+
+3. RECORDS SCREEN — RECORD CALCULATOR
+3.1 Add Record Calculator Button
+Add a clearly visible button at the top of the existing Records screen.
+
+Button label:
+
+Record Calculator
+
+Use an icon and button styling consistent with the existing MY CREW application design.
+
+When the user clicks this button, open a separate Record Calculator form screen.
+
+Do not replace or redesign the existing Records screen.
+
+3.2 Record Calculator Form
+The calculator screen must contain only these two required inputs:
+
+FULL AMOUNT
+TOTAL CREW
+Both fields must support numeric input.
+
+Provide two buttons:
+
+CALCULATE
+CLEAR
+The user must be able to enter the full fishing amount and the total number of crew members.
+
+Validation:
+
+Full Amount must be greater than zero.
+Total Crew must be a positive whole number.
+Do not accept negative values.
+Do not allow zero crew members.
+Prevent calculation when required inputs are invalid.
+Display clear validation messages in the selected application language.
+3.3 Financial Calculation Formula
+The calculator must automatically calculate the financial distribution using the Sahukari Labham percentage saved in Settings.
+
+Formula
+Let:
+
+F = Full Amount
+P = Sahukari Labham Percentage
+C = Total Crew
+Calculate:
+
+Step 1 — Sahukari Labham
+
+Sahukari Labham = F × P / 100
+
+Step 2 — Remaining Amount After Sahukari Labham
+
+Remaining Amount = F − Sahukari Labham
+
+Step 3 — Owner Amount
+
+Owner Amount = Remaining Amount / 2
+
+Step 4 — Total Crew Share
+
+Total Crew Share = Remaining Amount / 2
+
+Step 5 — Each Crew Income
+
+Each Crew Income = Total Crew Share / C
+
+Example Calculation
+Input:
+
+Full Amount = ₹50,000
+Total Crew = 10
+Sahukari Labham = 10%
+Expected result:
+
+Calculation	Amount
+Full Amount	₹50,000
+Sahukari Labham (10%)	₹5,000
+Remaining Amount	₹45,000
+Owner Amount	₹22,500
+Total Crew Share	₹22,500
+Total Crew	10
+Each Crew Income	₹2,250
+All values must be calculated automatically.
+
+Do not hardcode the example values.
+
+Always calculate using the user's actual inputs and the currently saved Sahukari Labham percentage.
+
+3.4 Sahukari Labham Settings
+Provide a way to configure and save the Sahukari Labham percentage in the existing Settings screen.
+
+Requirements:
+
+Allow the user to enter the percentage.
+Save the value persistently.
+Use the saved percentage automatically in Record Calculator.
+Apply the same saved percentage to future calculations.
+Do not silently change historical records when the percentage is updated.
+Validate the percentage between 0 and 100.
+Display the currently configured percentage clearly.
+If the existing application already has a Sahukari Labham percentage setting, reuse it instead of creating a duplicate setting.
+
+Preserve the existing default percentage if already configured.
+
+3.5 Calculation Results Screen
+After clicking CALCULATE, display a detailed result section.
+
+Show the following values clearly:
+
+Full Amount.
+Total Crew.
+Sahukari Labham percentage.
+Sahukari Labham amount.
+Owner Amount.
+Total Crew Share.
+Each Crew Income.
+Use a clean card-based layout consistent with the existing MY CREW UI.
+
+The user must be able to understand the complete financial distribution immediately.
+
+Result Buttons
+At the bottom, provide:
+
+CLEAR
+CONVERT TO RECORD
+CLEAR:
+
+Reset the calculator inputs and results.
+Do not affect existing saved records.
+CONVERT TO RECORD:
+
+Transfer the calculated values into the existing Add Record form.
+Do not immediately save the record.
+Open the existing record-entry workflow with the appropriate numeric fields automatically populated.
+3.6 Convert to Record — Field Mapping
+Map calculated values to the corresponding existing record fields.
+
+Calculator Result	Existing Record Field
+Full Amount	Full Amount
+Sahukari Labham Amount	Sahukari Labham
+Owner Amount	Owner Amount
+Each Crew Income	Each Crew Amount
+Total Crew	Crew count / attendance constraint
+Preserve all other existing record fields and their current behavior.
+
+Do not invent or modify unrelated record values.
+
+The user must be able to edit the populated numeric fields before saving.
+
+3.7 Crew Selection Restriction
+The calculator's Total Crew value must be used to guide crew selection in the Add Record screen.
+
+Example:
+
+If Total Crew = 10, the user can select a maximum of 10 crew members.
+
+Requirements:
+
+Allow the user to select up to 10 crew members.
+Do not allow an 11th crew member to be selected.
+Display a small notification if the user attempts to exceed the limit.
+Suggested message:
+
+"You can select only 10 crew members for this record."
+
+Use the actual calculated Total Crew value dynamically.
+
+The user may select fewer than the maximum if the existing attendance workflow permits it, but must never exceed the specified maximum.
+
+The restriction must apply to both manual selection and any other existing selection mechanism.
+
+Do not delete, hide, or modify crew profiles to enforce this limit.
+
+If the user edits the Total Crew value in the record form, update the selection limit safely and do not silently remove already selected crew members. Require the user to resolve any excess selection before saving.
+
+3.8 Financial Rounding and Validation
+Use precise decimal arithmetic internally where appropriate.
+
+Display currency amounts in the existing Indian Rupee format.
+
+If a division produces fractions of a rupee:
+
+Follow a consistent currency rounding rule.
+Do not silently lose or create money.
+Ensure Owner Amount and Total Crew Share reconcile with the remaining amount.
+Ensure the total crew distribution is traceable.
+Display the rounded Each Crew Income clearly.
+Do not modify the existing historical financial calculations.
+
+4. RECORDS SCREEN — SEARCH AND SORTING
+Keep the existing Records search bar.
+
+Add a clearly accessible SORT BY option next to or near the search bar.
+
+Provide exactly these four sorting options:
+
+Serial Record Number
+Latest Record Number
+High Amount
+Low Amount
+Sorting Behavior
+Serial Record Number
+
+Display records in ascending serial record number order.
+Latest Record Number
+
+Display the most recently created records first, using the actual creation order or reliable saved timestamp.
+Do not confuse record serial number with creation date.
+High Amount
+
+Display records from highest Full Amount to lowest Full Amount.
+Low Amount
+
+Display records from lowest Full Amount to highest Full Amount.
+Search and Sorting Integration
+Search and sorting must work together.
+Sorting must not change saved record data.
+Search must not delete or modify records.
+Preserve existing record details and navigation.
+Preserve sorting selection while the Records screen remains active.
+Provide a sensible default sorting option consistent with the existing application behavior.
+5. CREW MANAGEMENT SCREEN ENHANCEMENTS
+5.1 TOTAL CREW — CLICKABLE SUMMARY CARD
+The existing TOTAL CREW summary card must become interactive.
+
+When the user clicks TOTAL CREW, open a detailed crew list screen or panel.
+
+Display all existing crew members using compact profile cards.
+
+Each card must show:
+
+Crew profile photo.
+Crew member name.
+Existing saved information where appropriate.
+Use the same visual style as the existing crew profile cards in the Record Advance workflow.
+
+Do not create duplicate crew profiles.
+
+Crew Card Click Action
+When the user clicks a crew profile:
+
+If a mobile number is saved:
+
+Open the device's native phone dialer with that number.
+Do not automatically place a call.
+Let the user confirm the call through the phone application.
+If no mobile number is saved:
+
+Display a small notification:
+"Mobile number not available. Please add a mobile number to this crew profile."
+
+Provide a convenient route to the existing Edit Crew screen if supported.
+
+Do not modify the existing saved crew information.
+
+5.2 TOTAL ADVANCE — CLICKABLE SUMMARY CARD
+Make the existing TOTAL ADVANCE summary card interactive.
+
+When clicked, open a detailed list of crew members who have taken advances.
+
+Display only crew members with a non-zero outstanding advance amount, according to the existing advance accounting rules.
+
+Each card must show:
+
+Crew profile photo.
+Crew member name.
+Total advance amount.
+The displayed amount must be calculated from actual saved advance transactions.
+
+Requirements:
+
+Include all eligible crew members.
+Do not display unrelated crew members with zero advances.
+Do not count deleted or reversed transactions as active advances.
+Avoid duplicate advance totals.
+Use the existing advance calculation logic.
+Do not change the existing financial balance calculation.
+If a crew member has repaid or settled advances according to the existing system, display the correct outstanding amount under the existing accounting rules.
+
+5.3 TRIP COUNT ON EVERY CREW PROFILE CARD
+Every crew profile card displayed in Crew Management must show the number of trips attended by that crew member.
+
+Example:
+
+RAJU — 25 TRIPS
+
+Trip count must be calculated from existing saved records and attendance information.
+
+Rules:
+
+Count only valid saved records.
+Count a trip only when the crew member is marked as selected/attended in that record.
+Do not count drafts or deleted records.
+Do not count duplicate attendance entries.
+Editing a record must update the count correctly.
+Deleting a record must update the count correctly.
+Repeatedly opening a record must not increase the count.
+Display the count next to or close to the crew member's name.
+
+Use the existing attendance data as the source of truth.
+
+5.4 FULL PAYMENT CHECK MARK
+Improve the payment status visibility on every crew profile card.
+
+When a crew member's outstanding payable balance becomes zero after a successful full payment settlement, display a clear check mark next to their profile.
+
+Suggested visual treatment:
+
+Green check mark for fully paid.
+No paid check mark for pending or partially paid balances.
+Payment status must be derived from the actual financial records.
+
+Rules:
+
+FULLY PAID: Remaining payable = ₹0, with the relevant amount fully settled.
+PARTIALLY PAID: Some payment has been made, but a balance remains.
+PENDING: No payment has been made against an outstanding payable balance.
+Do not display the full-payment check mark simply because an advance was recorded.
+
+Do not count an advance as a payment settlement unless the existing accounting system explicitly treats that transaction as settlement.
+
+If a previously fully paid crew member receives a new payable amount, update their status accordingly and remove the full-payment check mark.
+
+Avoid false payment indicators.
+
+5.5 CREW NAME COLOR
+On all crew profile cards in Crew Management, display the crew member's name in a clear RED color.
+
+Requirements:
+
+Keep text readable.
+Maintain sufficient contrast.
+Do not change the stored crew name.
+Apply the styling consistently to all relevant crew profile cards.
+Do not unintentionally change other text colors.
+6. ADD CREW MEMBER — CAMERA, GALLERY AND CONTACT PICKER
+Improve the existing Add Crew Member screen.
+
+6.1 Camera and Gallery Buttons
+Make the existing buttons more responsive and visually consistent with the MY CREW UI.
+
+Buttons:
+
+CAPTURE PHOTO
+GALLERY
+Requirements:
+
+Use clear icons.
+Apply suitable colors consistent with the existing theme.
+Provide immediate visual feedback on tap.
+Show appropriate loading or permission states.
+Prevent repeated taps from starting duplicate camera/gallery requests.
+Preserve the existing photo capture and image selection logic.
+Preserve profile photo cropping and saving behavior if already available.
+Do not change the existing photo storage mechanism.
+
+6.2 PICK FROM CONTACTS
+Add a new button near the existing Mobile Number input.
+
+Button label:
+
+PICK FROM CONTACTS
+
+Purpose:
+
+Allow the user to select a person's phone number directly from the device contacts.
+
+Required Workflow
+User opens Add Crew Member.
+User clicks PICK FROM CONTACTS.
+Request Contacts permission if it has not already been granted.
+Open the native Android contact picker.
+Display the device's available contacts.
+Allow the user to select a contact.
+If the selected contact has multiple phone numbers, allow the user to choose the correct number.
+Automatically populate the existing Mobile Number field.
+Allow the user to edit the populated number manually.
+Permission Handling
+Request contacts permission only when required.
+Clearly explain why access is needed.
+Do not request permission repeatedly after it has already been granted.
+If permission is denied, display a helpful message.
+Provide a way to continue using manual mobile number entry.
+Do not crash the application.
+Do not read or upload the entire contacts list unnecessarily.
+Privacy Requirements
+Use the native Android contact picker or the least-privilege contact access method supported by the existing technology.
+Access only the contact selected by the user whenever possible.
+Do not upload contacts to any server.
+Do not save unrelated contact information.
+Save only the selected phone number and any existing crew fields explicitly intended by the application.
+Do not modify the existing Add Crew Member database model unnecessarily.
+
+7. DASHBOARD SCREEN ENHANCEMENTS
+7.1 OWNER + SAHUKARI LABHAM SUMMARY CARD
+Improve the existing Owner + Sahukari Labham summary card.
+
+Requirements:
+
+Make the card responsive.
+Improve spacing, alignment, and readability.
+Ensure large currency values do not overflow.
+Preserve the existing calculation.
+Preserve existing dashboard values.
+Maintain compatibility with the existing MY CREW UI.
+Do not change the underlying financial formula.
+
+7.2 REMAINING (MIGLI) — CLICKABLE DETAIL VIEW
+When the user clicks the existing Remaining (Migli) summary card, open a detailed report.
+
+Show all valid records that contribute to the displayed Remaining total, following the existing calculation rules.
+
+Each record must be displayed inside its own card.
+
+Required Record Card Details
+Record Number.
+Full Amount.
+Total Crew.
+Each Crew Income.
+Remaining (Migli) Amount.
+Display the information clearly.
+
+Use actual saved record data.
+
+Do not calculate a new remaining amount using a different formula.
+
+The report total must reconcile with the existing Dashboard Remaining value.
+
+8. DASHBOARD — DETAILED FINANCIAL REPORTS FOR EVERY SUMMARY CARD
+This is an important feature of MY CREW Version 1.2.
+
+The user must be able to click the financial summary cards and see exactly which records contributed to each total.
+
+Each detailed report must use a consistent card-based layout.
+
+Every individual record's details must be displayed inside one clearly separated record card.
+
+Do not display an unstructured list of unrelated amounts.
+
+8.1 SAHUKARI LABHAM — DETAILED REPORT
+When the user clicks the Sahukari Labham total:
+
+Open a detailed record-wise report.
+
+For each contributing record, display:
+
+Record Number.
+Full Amount.
+Total Crew.
+Sahukari Labham Percentage applicable to that record.
+Sahukari Labham Amount.
+Owner Amount.
+Each Crew Income.
+Each record must have its own card.
+
+At the top, display the total Sahukari Labham amount.
+
+The sum of all included record amounts must match the existing Sahukari Labham dashboard total.
+
+Use the saved historical record values. Do not recalculate old records using the currently configured percentage.
+
+8.2 OWNER AMOUNT — DETAILED REPORT
+When the user clicks the Owner Amount total:
+
+Open a record-wise report.
+
+For each contributing record, show:
+
+Record Number.
+Full Amount.
+Total Crew.
+Sahukari Labham.
+Owner Amount.
+Each Crew Income.
+At the top, show the total Owner Amount.
+
+Each record must be displayed in its own card.
+
+The sum of all record-level Owner Amount values must reconcile with the existing dashboard total.
+
+8.3 TOTAL CREW INCOME — DETAILED REPORT
+When the user clicks Total Crew Income:
+
+Open a detailed record-wise report.
+
+For every contributing record, display:
+
+Record Number.
+Full Amount.
+Total Crew.
+Each Crew Income.
+Total Crew Share, where supported by the existing saved calculation.
+If the crew attendance information is available, also show the crew members who attended that record and their individual share.
+
+The total displayed must match the existing Total Crew Income dashboard value.
+
+Do not count an unselected crew member as an attendee.
+
+Do not duplicate crew income when multiple records are displayed.
+
+8.4 REMAINING (MIGLI) REPORT
+When clicked, show the detailed record cards described in Section 7.2.
+
+8.5 CONSISTENT REPORT CARD DESIGN
+Every dashboard financial report must use the same clear card-based visual style.
+
+Each record card must show:
+
+Record Number prominently.
+Relevant financial information.
+Crew count.
+Other applicable record-level details.
+At the top of each report, show the overall total for the selected financial category.
+
+Requirements:
+
+Correct Indian currency formatting.
+Clear labels.
+Readable numbers.
+Consistent spacing.
+Proper scrolling.
+Empty-state message if no records contribute to a category.
+Back navigation to the Dashboard.
+No duplicate records.
+Do not add unrelated charts or new financial categories.
+
+9. MICROPHONE — USE SYSTEM-NATIVE VOICE INPUT
+9.1 Current Objective
+Improve the existing microphone functionality.
+
+When the user clicks a microphone button, the application must use the device's supported native/system voice input recognition experience rather than relying on a custom voice interface that may cause language recognition problems.
+
+The goal is to allow users to speak in either Telugu or English using the system's available voice recognition capabilities.
+
+9.2 Required Behavior
+Use the native speech recognition facility supported by the existing Android application framework.
+Prefer the system's configured voice input language when the user has not explicitly selected a language.
+Where the application already has an English/Telugu language selector, use the appropriate locale when supported.
+Allow the system speech recognition interface to handle supported languages.
+Do not hardcode English as the only recognition language.
+Do not assume every Android device supports offline Telugu recognition.
+Preserve the existing microphone permission handling.
+Preserve the existing numeric input conversion functionality.
+Preserve the existing Telugu and English number conversion logic where applicable.
+The application must accept recognized text and populate the correct existing input field.
+
+Error Handling
+If the system voice input service is unavailable:
+
+Show a clear message.
+Do not crash the app.
+Do not erase existing input.
+Keep manual typing fully operational.
+Provide a retry option.
+If the device requires an internet connection or language pack for recognition, let the user know clearly.
+
+UI Improvements
+Update the microphone/recording button to match the existing MY CREW UI.
+
+Requirements:
+
+Use a suitable microphone icon.
+Apply a clear, consistent button color.
+Provide visual feedback while listening.
+Prevent duplicate simultaneous recognition requests.
+Provide a clear listening or processing state.
+Stop the microphone session correctly when recognition finishes or is cancelled.
+Do not redesign unrelated input fields.
+
+Do not replace working microphone functionality with a decorative button.
+
+10. BEEP SOUND — BARCODE SCANNER-STYLE FEEDBACK
+Improve the existing beep sound.
+
+The desired sound should resemble the short, crisp confirmation beep heard when a barcode is successfully scanned at a shopping mall or retail checkout.
+
+Required Sound Characteristics
+Short.
+Sharp but pleasant.
+Clear and easily recognizable.
+Immediate response after the intended action.
+Consistent volume and playback behavior.
+Target duration: approximately 100–250 milliseconds.
+
+The sound must be heard immediately after the relevant successful interaction, not after an unnecessary delay.
+
+Technical Requirements
+Use a suitable short audio asset or synthesized tone.
+Ensure playback starts immediately.
+Avoid audio distortion.
+Avoid overlapping beeps during rapid repeated taps.
+Do not force system volume to maximum.
+Do not change the device's media, ringtone, or notification volume.
+Respect the existing Beep ON/OFF setting.
+Preserve the user's saved preference.
+Do not play success beeps for failed operations unless explicitly intended by the existing design.
+The scanner-style sound is a short confirmation beep, not a continuous one-second tone.
+
+Important
+Do not change unrelated audio behavior.
+
+Do not remove the existing beep settings.
+
+Do not introduce additional sounds across the application without authorization.
+
+11. SPLASH SCREEN — UNDERWATER AMBIENCE SOUND
+Add a subtle underwater ambience sound effect to the existing MY CREW Splash Screen.
+
+Required Behavior
+Play an underwater ambience sound while the Splash Screen is visible.
+The sound must start when the Splash Screen appears.
+The sound must remain limited to the Splash Screen duration.
+Stop playback immediately when the application leaves the Splash Screen and enters the main application.
+Do not play the ambience sound on the Dashboard or any other screen.
+Do not continue playing audio in the background.
+Stop playback if the app is closed or moved to the background.
+Release audio resources correctly.
+Audio Design
+Use a calm, subtle underwater ambience.
+
+It must not be excessively loud or distracting.
+
+Avoid dramatic music, loud effects, or unnecessary voice recordings.
+
+Use a properly licensed or royalty-free audio asset.
+
+If no suitable asset is provided, use a suitable permitted ambience asset included in the project or obtain explicit approval before introducing an external dependency.
+
+Technical Requirements
+Prevent multiple simultaneous ambience playback instances.
+Prevent audio leaks.
+Stop and release the player during Splash Screen exit.
+Handle screen recreation and app lifecycle events safely.
+Ensure the sound never continues after the main application screen appears.
+Do not modify the existing splash duration or branding unless required for correct audio lifecycle management.
+
+12. UI AND USER EXPERIENCE REQUIREMENTS
+Use the existing approved MY CREW application UI as the visual source of truth.
+
+All new components must match the existing design system.
+
+Requirements:
+
+Consistent button styling.
+Consistent card design.
+Clear labels.
+Responsive layout.
+Proper icon alignment.
+Proper color contrast.
+Correct Telugu and English text rendering.
+Proper currency formatting.
+No text clipping.
+No horizontal overflow.
+No overlapping components.
+Smooth screen navigation.
+Proper loading and empty states.
+Appropriate success and error notifications.
+Do not redesign existing screens unnecessarily.
+
+Only adjust the UI where the new features require it.
+
+13. DATABASE AND DATA INTEGRITY
+Before modifying the database, inspect the existing data models and relationships.
+
+Requirements:
+
+Reuse existing record data.
+Reuse existing crew profiles.
+Reuse existing attendance information.
+Reuse existing advance transactions.
+Reuse existing settlement transactions.
+Reuse existing saved financial values.
+Avoid unnecessary schema migrations.
+Do not reset the database.
+Do not delete existing records.
+Do not duplicate crew profiles.
+Do not duplicate financial transactions.
+If a new field is absolutely necessary, introduce a backward-compatible change.
+
+Preserve the existing JSON backup and restore format.
+
+Old backups must remain compatible.
+
+New fields, if introduced, must be handled safely when importing older backups.
+
+All new reports must work with historical records wherever the required source data is available.
+
+Do not fabricate missing historical data.
+
+14. OFFLINE FUNCTIONALITY
+MY CREW must retain its existing offline functionality.
+
+The following features must work offline wherever the current application already supports them:
+
+Record Calculator.
+Record entry.
+Record searching and sorting.
+Crew management.
+Trip counts.
+Advance reports.
+Payment status.
+Dashboard financial reports.
+Saved Sahukari Labham setting.
+Existing financial calculations.
+Manual numeric input.
+Existing offline storage.
+The native voice recognition feature may depend on the device's speech service, installed language models, or internet connection.
+
+Clearly distinguish that device dependency from the application's offline manual-entry capability.
+
+Do not introduce mandatory cloud storage or paid APIs.
+
+15. PERFORMANCE AND RELIABILITY
+Avoid unnecessary database reads.
+Avoid repeated recalculation loops.
+Avoid duplicate event listeners.
+Avoid duplicate transaction creation.
+Avoid unnecessary screen reloads.
+Prevent crashes when opening reports with many records.
+Use efficient data filtering and aggregation.
+Prevent memory leaks in audio playback.
+Prevent duplicate contact picker requests.
+Maintain responsive UI performance.
+Do not introduce optimization changes unrelated to this PRD.
+
+16. COMPLETE TESTING AND REGRESSION CHECKLIST
+Do not consider Version 1.2 complete until all applicable tests have been performed.
+
+A. Record Calculator Tests
+Test:
+
+Full Amount = ₹50,000.
+Total Crew = 10.
+Sahukari Labham = 10%.
+Expected Sahukari Labham = ₹5,000.
+Expected Owner Amount = ₹22,500.
+Expected Total Crew Share = ₹22,500.
+Expected Each Crew Income = ₹2,250.
+Also test:
+
+Different Full Amount values.
+Different crew counts.
+Different saved Sahukari Labham percentages.
+Zero amount.
+Negative amount.
+Zero crew.
+Decimal input where supported.
+Clear button.
+Convert to Record.
+Editing populated values.
+Crew selection maximum.
+Verify that the converted record has the correct values and is saved only when the user confirms through the existing Save action.
+
+B. Record Sorting Tests
+Test all four options:
+
+Serial Record Number.
+Latest Record Number.
+High Amount.
+Low Amount.
+Test search and sorting together.
+
+C. Crew Management Tests
+Total Crew card opens the correct list.
+All crew profiles and names are displayed.
+Saved mobile number opens the native dialer.
+Missing number displays a notification.
+Total Advance displays only eligible crew members.
+Advance totals are accurate.
+Trip count is correct.
+Editing attendance updates trip count.
+Deleting a record updates trip count.
+Full payment shows a check mark.
+Partial payment does not show a full-payment check mark.
+New payable balance removes an outdated full-payment check mark.
+Crew names appear in red.
+D. Add Crew Member Tests
+Capture Photo.
+Gallery.
+Camera permission denied.
+Gallery permission handling.
+Pick from Contacts.
+Contacts permission granted.
+Contacts permission denied.
+Contact with one phone number.
+Contact with multiple phone numbers.
+Selected phone number populates correctly.
+Manual number editing.
+Existing profile photo saving.
+E. Dashboard Report Tests
+Verify:
+
+Owner + Sahukari Labham card display.
+Remaining report.
+Sahukari Labham report.
+Owner Amount report.
+Total Crew Income report.
+Individual record cards.
+Record numbers.
+Full Amount.
+Crew count.
+Each Crew Income.
+Correct record-wise totals.
+Correct overall dashboard totals.
+Empty-state behavior.
+All reports must reconcile with the existing saved financial data.
+
+F. Voice Input Tests
+Native voice input opens correctly.
+English voice input.
+Telugu voice input where supported.
+Correct input field receives recognized text.
+Existing numeric conversion works.
+Microphone permission denied.
+Speech service unavailable.
+Internet-required recognition.
+Recognition cancelled.
+Retry.
+Manual typing fallback.
+G. Audio Tests
+Beep:
+
+Short scanner-style beep.
+Immediate playback.
+No overlapping beeps.
+Beep ON.
+Beep OFF.
+Device volume behavior.
+Splash ambience:
+
+Starts on Splash Screen.
+Stops when Splash Screen closes.
+Does not play on Dashboard.
+Stops when app goes to background.
+No duplicate playback.
+No audio resource leaks.
+H. Existing Feature Regression Tests
+Re-test all previously working features, including:
+
+Existing records.
+Crew management.
+Financial calculations.
+Advances.
+Payment settlements.
+Payment history.
+Microphone.
+Telugu and English language support.
+Camera and gallery.
+Profile photos.
+Beep settings.
+Language settings.
+JSON export.
+JSON import.
+Offline storage.
+App restart.
+Android back button.
+Navigation.
+Do not report untested features as successful.
+
+17. STRICT DEVELOPMENT WORKFLOW
+Follow this order:
+
+Phase 1 — Inspect
+Inspect the existing MY CREW source code, database, UI, and existing functionality.
+
+Phase 2 — Backup
+Create a complete backup before modifying anything.
+
+Phase 3 — Plan
+Prepare a list of:
+
+Files to be modified.
+Existing functions to be reused.
+New UI components required.
+Database changes, if absolutely necessary.
+Risks to existing functionality.
+Phase 4 — Implement
+Implement only the features explicitly described in this PRD.
+
+Reuse existing functions and data wherever possible.
+
+Phase 5 — Test
+Test each new feature individually.
+
+Then run the full regression checklist.
+
+Phase 6 — Verify
+Compare the original project with the updated project.
+
+Confirm that no unrelated functionality has been changed or removed.
+
+Phase 7 — Deliver
+Provide the complete updated source, build, and testing report.
+
+If any requirement cannot be completed without changing protected functionality, stop and explain the issue instead of making an unauthorized change.
+
+18. FINAL DELIVERY REQUIREMENTS
+Provide:
+
+Complete updated MY CREW Version 1.2 source project.
+Updated project ZIP.
+Updated Android APK, if the existing build environment supports it.
+List of all new features.
+List of all modified files.
+List of any database changes.
+Confirmation that existing data is preserved.
+Record Calculator test results.
+Crew Management test results.
+Dashboard report test results.
+Voice input test results.
+Audio playback test results.
+Full regression testing report.
+Known limitations, if any.
+19. NON-NEGOTIABLE FINAL INSTRUCTION
+UPDATE ONLY WHAT IS REQUESTED IN MY CREW VERSION 1.2.
+
+Do not remove any existing feature.
+
+Do not modify any unrelated code.
+
+Do not redesign unrelated screens.
+
+Do not change existing financial calculations outside the explicitly requested Record Calculator functionality.
+
+Do not change existing database behavior unnecessarily.
+
+Do not break offline functionality.
+
+Do not replace existing working modules.
+
+Do not introduce new dependencies without a technical reason.
+
+Do not claim successful implementation without actual testing.
+
+The final application must be MY CREW Version 1.2: all existing Version 1.1 functionality preserved, with only the explicitly requested Version 1.2 updates added and verified.
+
+The current working MY CREW source project is the foundation. Preserve it carefully.

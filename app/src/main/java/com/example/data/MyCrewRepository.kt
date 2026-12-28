@@ -459,12 +459,13 @@ class MyCrewRepository(private val db: MyCrewDatabase) {
             if (bundle.advances.isNotEmpty()) advanceDao.insertAdvancesAll(bundle.advances)
             if (bundle.payments.isNotEmpty()) paymentDao.insertPaymentsAll(bundle.payments)
 
-            // Preserve user's active app language & beep preferences on restore (PRD §9.4 & §11.3)
+            // Preserve user's active app language, beep, & Sahukari % preferences on legacy restore
             settingsDao.upsertSettings(
                 bundle.settings.copy(
                     id = 1,
                     appLanguage = currentSettings.appLanguage,
-                    beepSoundEnabled = if (bundle.hadBeepSetting) bundle.settings.beepSoundEnabled else currentSettings.beepSoundEnabled
+                    beepSoundEnabled = if (bundle.hadBeepSetting) bundle.settings.beepSoundEnabled else currentSettings.beepSoundEnabled,
+                    sahukariPercent = if (bundle.hadSahukariPercentSetting) bundle.settings.sahukariPercent else currentSettings.sahukariPercent
                 )
             )
         }

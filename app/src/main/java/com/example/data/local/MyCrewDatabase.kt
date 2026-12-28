@@ -16,7 +16,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         CrewPaymentTransactionEntity::class,
         AppSettingsEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class MyCrewDatabase : RoomDatabase() {
@@ -65,6 +65,18 @@ abstract class MyCrewDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Backward-compatible migration from v2 to v3 adding persistent Sahukari Labham %
+         * to app_settings without modifying historical records or any existing tables.
+         */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE `app_settings` ADD COLUMN `sahukari_percent` REAL NOT NULL DEFAULT 10.0"
+                )
+            }
+        }
+
         @Volatile
         private var INSTANCE: MyCrewDatabase? = null
 
@@ -75,7 +87,7 @@ abstract class MyCrewDatabase : RoomDatabase() {
                     MyCrewDatabase::class.java,
                     DATABASE_NAME
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                     .also { INSTANCE = it }
             }
